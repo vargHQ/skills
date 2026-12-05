@@ -19,6 +19,7 @@ All prices are in credits; 1 credit is $0.01 on every plan. Quote them to the us
 | Video (cheapest with audio) | `grok_imagine_1_5_lite` / `veo_3_1_lite` | ~16 / ~26 per 5s | Previews and throwaway B-roll. |
 | Image (default, gen + edit) | `nano_banana_2_1` | ~6 (1K), ~8 (2K), ~16 (4K) | T2I #4, Edit tied #3. One model for generating and editing: pass `{ text, images }` to edit. |
 | Image (top quality) | `gpt_image_2_6` | ~3 low, ~5 medium, ~6 high | OpenAI's newest, the successor of `gpt_image_2_5` (#1 T2I and #1 Edit). Hero stills, ads, dense text; animated GIFs with `output_format: "gif"`. New, not ranked yet. |
+| Image (fastest, precise edits) | `flux_3_1_image` | ~3 (1K), ~6 (2K), ~28 (4K) | Black Forest Labs, Dec 2026: ~3 s an image, edits that change only what you ask, up to 10 consistent references. `flux_3_1_image_fast` is half the price (~2 / 4 / 11). New, not ranked yet. |
 | Image (cheap) | `muse_image` / `grok_imagine_image` | ~1 / ~3 | Muse is #8 T2I for about 1 credit. |
 | Image (logos, SVG) | `ideogram_vector` | ~14+ | Editable SVG output. |
 | Speech (default) | `eleven_v4` | ~84 per typical line | #2 TTS arena (tied with #1), 90+ languages, audio tags. |
@@ -175,6 +176,8 @@ Use with `varg.imageModel("id")`. Credits are per image.
 | `gpt_image_2_5` | ~2 low, ~11 medium, ~23 high, ~43 max | `string` or `{ text, images }` | **#1 T2I and #1 Edit.** Best for text-heavy designs, ads and hero stills. |
 | `grok_imagine_image_2` | ~6 (2K ~8) | `string` or `{ text, images }` | T2I #6. Strong text rendering. |
 | `muse_image` | ~1 | `string` or `{ text, images }` | T2I #8 (Meta). Can look things up and run code for charts, QR codes and diagrams. Best quality per credit. |
+| `flux_3_1_image` | ~3 (1K), ~6 (2K), ~28 (4K) | `string` or `{ text, images }` | Black Forest Labs' newest (2026-12-03), the fastest frontier image model: ~3 s an image (7-10 s end to end on varg). BFL ranks it above Nano Banana 2.1. Edits change only what the prompt names; up to 10 references keep a face, product or pet the same across scenes. Resolution 1K / 2K / 4K via `resolution` (720p → 1k, 1080p → 2k, 4k); bounding boxes via `provider_options.fal.bounding_boxes`. No painted-mask edits. |
+| `flux_3_1_image_fast` | ~2 (1K), ~4 (2K), ~11 (4K) | `string` or `{ text, images }` | The fast mode of FLUX 3.1 Image at half the price, same inputs and edits. For drafts and volume. |
 | `flux_3_image` | ~3 (1K) and up, priced per megapixel | `string` or `{ text, images }` | T2I #13. Native 2K/4K, layout control, up to 10 refs. `flux_3_image_klein` is cheaper. |
 | `seedream_5_pro` | ~12-16 | `string` or `{ text, images }` | Edit #8 (stronger at editing than at generation). Up to 10 refs. |
 | `krea_3` | ~3 (2K ~6) | `string` or `{ text, images }` | Edit tied #3 (Ultra mode). Up to 8 input images. |

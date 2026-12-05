@@ -3,7 +3,7 @@ name: varg-ai
 description: >-
   Generate AI videos, images, voiceovers and music with one varg API key.
   Text- and image-to-video on Seedance 2.5, Kling 4, Veo 3.1 and Wan 3;
-  images and edits on Nano Banana 2.1, GPT Image 2.6 and Flux 3; lip sync
+  images and edits on Nano Banana 2.1, GPT Image 2.6 and FLUX 3.1; lip sync
   and talking avatars; ElevenLabs v4 voices; Lyria and Mureka music;
   captions and multi-scene renders to MP4. Use when someone asks to make or
   render a video, animate a photo, generate an image, create a UGC ad,
@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.9"
+  version: "2.2.10"
   openclaw:
     requires:
       env:
@@ -40,7 +40,7 @@ varg's TSX/JSX composition (`vargai/react`: `<Render>`, `<Clip>`, `Video({...})`
 
 ## Updates
 
-This skill is version **2.2.9**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
+This skill is version **2.2.10**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
 
 ## Setup (REQUIRED before first use)
 
@@ -170,6 +170,7 @@ Ranks are from the Artificial Analysis arenas. Details and alternatives: [models
 | Video drafts | `minimax_h3_max_turbo` | 42 per 5s |
 | Image, generation and editing / character consistency | `nano_banana_2_1` | 8 |
 | Image, top quality / dense text | `gpt_image_2_6` | 3-6 |
+| Image, fastest (~3 s), one-change edits, up to 10 refs | `flux_3_1_image` (`flux_3_1_image_fast` half price) | 3 / 2 |
 | Speech | `eleven_v4` (or `eleven_v4_turbo`, #1 and half price) | 84 / 42 |
 | Background music (instrumental) | `mureka_9_5` | 25 |
 | Song with vocals | `lyria_3_5` | 11 |
