@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.7"
+  version: "2.2.8"
   openclaw:
     requires:
       env:
@@ -109,6 +109,8 @@ curl -s -H "Authorization: Bearer $VARG_API_KEY" https://api.varg.ai/v2/billing/
 You should get `{"available": ..., "total_balance": ..., ...}` (values in credits; 1 credit is $0.01). If `available` is 0 (or too low for the user's task), the user needs credits before generating anything. A typical short video costs $2-$5 (200-500 credits).
 
 There are no fixed credit packs any more: the user tops up any amount from $5 at **https://varg.ai/devs/billing**, at 1 credit = $0.01 plus a platform fee shown at checkout (5.5% with an 80¢ minimum, 8% for a team workspace). Say what the task costs and what is available, suggest a top-up that covers the difference, then re-check the balance after they pay. Quote amounts in dollars first, credits in brackets: "$2.12 (212 credits)".
+
+A job the balance cannot cover is refused at submission with a 402 and is not charged. The 402's `error.details.top_up_url` signs the user in and opens the top-up for the right account with the shortfall filled in: give them that link. A cloud render can also stop later with `insufficient_balance` (status `failed`, no link) when a step is not covered: the steps that already ran are charged and kept. Have the user top up at https://varg.ai/devs/billing, then `POST /v2/jobs/JOB_ID/retry` (cached steps are reused for free).
 
 ### 2. Determine rendering mode
 
