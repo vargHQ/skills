@@ -156,10 +156,10 @@ const vid = Video({ ..., duration: 5 })
 
 **Error**: `{"error": {"code": "insufficient_balance", "message": "Needs 212 credits; 150 available", "details": {...}}}`. Nothing is charged for a refused job.
 
-**Cause**: The balance does not cover the job's estimated cost. If the message says credits are "on hold for N running jobs", they come back when those jobs finish: wait, then send the job again.
+**Cause**: The balance does not cover the job's estimated cost. If the message says credits are "on hold for N running jobs", those jobs will mostly spend them (each frees only what it did not use), so waiting seldom covers this one: check `available` again after they finish.
 
 **Fix**:
-- When the balance itself is short, `details` carries `shortfall_usd` and `top_up_url`. Tell the user the price, the balance and the shortfall, and give them `top_up_url`: it signs them in and opens the top-up for the right account with the shortfall filled in (any amount from $5; 1 credit = $0.01 plus a 5.5% fee). Without that field, they top up at https://varg.ai/devs/billing.
+- `details` carries `shortfall_usd` and `top_up_url`. Tell the user the price, the balance and the shortfall, and give them `top_up_url`: it signs them in and opens the top-up for the right account with the shortfall filled in (any amount from $5; 1 credit = $0.01 plus a 5.5% fee). Without that field, they top up at https://varg.ai/devs/billing.
 - Or pick a cheaper model, a shorter clip or a lower resolution (see [models.md](models.md)). Estimate first with `POST /v2/estimate` (same body) and compare with `GET https://api.varg.ai/v2/billing/balance` (the `available` field).
 
 ---
