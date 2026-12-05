@@ -1,6 +1,6 @@
 # Model Catalog
 
-All prices are in credits. Never convert them to money: what a credit costs depends on the user's plan.
+All prices are in credits; 1 credit is $0.01 on every plan. Quote them to the user in dollars first, credits in brackets: "$0.05 (5 credits)".
 
 > **Catalog snapshot: 2026-10-26.** Models change monthly. Before using a model that is not in the tables below, or if a call fails with "unknown model", check the live index: `https://varg.ai/models/llms.txt` (every model, one line each) and `https://varg.ai/models/<model>.md` (full spec: inputs, durations, resolutions, routes). Prices: `GET https://api.varg.ai/v2/pricing` (public) or price the exact request with `POST /v2/estimate` (same body as the generation call, no job created).
 >

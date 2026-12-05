@@ -22,7 +22,7 @@ claude plugin install varg@varg
 | Typical cost | ~$1.20–6 per 15 s ad incl. retakes (estimate) |
 | Uses | varg API, Seedance 2.5, Kling 4, Creatify, GPT Image 2.5, Nano Banana 2.1, ElevenLabs v4, Sync v3 |
 | Works in | Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and other Agent Skills tools |
-| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.0) |
+| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.1) |
 
 ## Ask your agent
 

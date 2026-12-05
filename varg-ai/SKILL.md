@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.6"
+  version: "2.2.7"
   openclaw:
     requires:
       env:
@@ -76,7 +76,7 @@ Some agent shells don't keep variables between commands. If `$VARG_API_KEY` is e
 Ask once, with everything in a single message -- don't first ask whether they have a key, the steps are the same either way. Send them:
 
 > To generate with varg I need an API key:
-> 1. Open **https://varg.ai/dashboard/api** and sign in (or create an account: a new one gets 200 free credits once it finishes onboarding, about forty stills or a short clip).
+> 1. Open **https://varg.ai/dashboard/api** and sign in (or create an account: a new one gets $2.00 (200 credits) free once it finishes onboarding, about forty stills or a short clip).
 > 2. Generate an API key and copy it.
 > 3. Run this in your terminal and paste the key when prompted -- it stays out of this chat and your shell history:
 >    ```bash
@@ -106,20 +106,9 @@ For local render (bun auto-loads `.env`), also add it to the project `.env` -- o
 curl -s -H "Authorization: Bearer $VARG_API_KEY" https://api.varg.ai/v2/billing/balance
 ```
 
-You should get `{"available": ..., "total_balance": ..., ...}` (values in credits). If `available` is 0 (or too low for the user's task), the user needs credits before generating anything. A typical short video costs 200-500 credits.
+You should get `{"available": ..., "total_balance": ..., ...}` (values in credits; 1 credit is $0.01). If `available` is 0 (or too low for the user's task), the user needs credits before generating anything. A typical short video costs $2-$5 (200-500 credits).
 
-Available packages:
-
-| Package ID | Credits |
-|---|---|
-| `credits-2000` | 2,000 |
-| `credits-5000` | 5,000 |
-| `credits-10000` | 10,000 (recommended) |
-| `credits-20000` | 20,000 |
-| `credits-50000` | 50,000 |
-| `credits-100000` | 100,000 |
-
-Direct the user to **https://varg.ai/devs/billing** to buy credits, then re-check the balance. Quote amounts in credits only: what a credit costs depends on the user's plan, so never convert credits to money.
+There are no fixed credit packs any more: the user tops up any amount from $5 at **https://varg.ai/devs/billing**, at 1 credit = $0.01 plus a platform fee shown at checkout (5.5% with an 80¢ minimum, 8% for a team workspace). Say what the task costs and what is available, suggest a top-up that covers the difference, then re-check the balance after they pay. Quote amounts in dollars first, credits in brackets: "$2.12 (212 credits)".
 
 ### 2. Determine rendering mode
 
@@ -283,7 +272,7 @@ Both modes use `varg.*` for all models. The only difference is imports:
 
 Without a ceiling and a model list, agents spend quietly. A 36-minute agent film cost $200+ because the agent used a video model nobody asked for (Veo 3.1) plus a lot of image generation, and none of the video model clips made it into the final cut ([post](https://x.com/LLMJunky/status/2106411941497389342)). A one-minute collage short made from one prompt that said "max OpenRouter spend is $10" cost $3.21 in model fees ([post](https://www.reddit.com/r/ClaudeAI/comments/1wogab3/made_entirely_with_opus_55_321_of_openrouter_api/)).
 
-1. **Hard cap in the brief.** Before the first paid call, get a cap from the person and write it at the top of the brief: "max spend N credits". If they give it in money ("max $10"), keep their words and ask what that is in credits on their plan; don't convert it yourself. Keep a running total and stop to ask before any call that would cross the cap.
+1. **Hard cap in the brief.** Before the first paid call, get a cap from the person and write it at the top of the brief: "max spend N credits". A cap in money converts directly: "max $10" is 1,000 credits. Keep a running total and stop to ask before any call that would cross the cap.
 2. **Approved models only.** List the models the person approved, per job (stills, video, voice, music), and use only those. Never switch to another model without asking, above all to a video model: a failed call or a "better" option is a reason to ask, not to switch. A shot that code, a still or a slideshow can carry does not need a video model.
 3. **Estimate before every paid call.** `POST /v2/estimate` (same body as the generation, no job created) or `estimate_cost` on the varg MCP; `plan_batch` for many calls at once. Say the estimate, the total so far and the cap, in credits, and wait for a go when the step is new or large.
 4. **Report the billed cost after.** Read `actual_cost_cents` on the finished job (credits; 0 on a cache hit), `GET /v2/jobs/{id}/price` or `get_job_cost` on the MCP. At the end, give the total billed against the cap (`GET /v2/billing/usage` for the session's records).
