@@ -22,7 +22,7 @@ claude plugin install varg@varg
 | Typical cost | ~$0.78 per full set (measured) |
 | Uses | varg API, GPT Image 2.6, Python, Pillow, FFmpeg, HyperFrames, ChatGPT (optional) |
 | Works in | Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and other Agent Skills tools |
-| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.0) |
+| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.1) |
 
 ## Ask your agent
 
