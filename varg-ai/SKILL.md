@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.8"
+  version: "2.2.9"
   openclaw:
     requires:
       env:
@@ -24,7 +24,8 @@ metadata:
     primaryEnv: VARG_API_KEY
     homepage: https://varg.ai
 compatibility: >-
-  Requires VARG_API_KEY (get at https://varg.ai/dashboard/api).
+  Requires VARG_API_KEY (get at https://varg.ai/dashboard/api), or a varg
+  browser sign-in on the person's computer (npx -y @vargai/mcp login).
   Cloud mode: curl only (zero dependencies).
   Local mode: bun runtime + ffmpeg.
 allowed-tools: Bash(bun:*) Bash(bunx:*) Bash(npx:*) Bash(curl:*) Bash(mkdir:*) Bash(echo:*) Bash(chmod:*) Bash(grep:*) Bash(head:*) Bash(cut:*) Bash(tr:*) Bash(printf:*) Read Write Edit
@@ -39,19 +40,20 @@ varg's TSX/JSX composition (`vargai/react`: `<Render>`, `<Clip>`, `Video({...})`
 
 ## Updates
 
-This skill is version **2.2.3**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
+This skill is version **2.2.9**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
 
 ## Setup (REQUIRED before first use)
 
 Before generating anything, find an API key and determine rendering mode.
-**Do NOT run interactive CLI tools** (like `bunx vargai init` or `bunx vargai login`) -- they require stdin which agents cannot provide. CLI email (OTP) login is also disabled server-side: `/api/auth/cli/send-otp` returns 403, so don't call it.
+**Do NOT run the old interactive commands** `bunx vargai init` or `bunx vargai login`: they wait for typed input, which agents cannot provide, and their email (OTP) login is disabled server-side (`/api/auth/cli/send-otp` returns 403, so don't call it). varg's browser sign-in, `npx -y @vargai/mcp login` (step 1a), is a different command and needs no typing in the terminal.
 
 ### 1. Find an API key (before asking the user anything)
 
-Most users already have a key somewhere. Look for it yourself first -- this checks the environment, then `~/.varg/credentials`, then the project's `.env` / `.env.local`, and loads the first key it finds into `$VARG_API_KEY` without printing it:
+Most users already have a key or a varg sign-in somewhere. Look for it yourself first -- this checks the environment, then `~/.varg/credentials` (a saved key, or a browser sign-in, whose token `npx -y @vargai/mcp token` renews), then the project's `.env` / `.env.local`, and loads the first key it finds into `$VARG_API_KEY` without printing it:
 
 ```bash
 [ -n "${VARG_API_KEY:-}" ] || VARG_API_KEY=$(grep -o '"api_key"[^,}]*' ~/.varg/credentials 2>/dev/null | head -1 | cut -d'"' -f4)
+[ -z "${VARG_API_KEY:-}" ] && grep -q '"oauth"' ~/.varg/credentials 2>/dev/null && VARG_API_KEY=$(VARG_API_KEY= npx -y @vargai/mcp token 2>/dev/null)
 [ -n "${VARG_API_KEY:-}" ] || VARG_API_KEY=$(grep -hE '^(export )?VARG_API_KEY=' .env .env.local 2>/dev/null | head -1 | cut -d= -f2- | tr -d "\"' \r")
 export VARG_API_KEY
 if [ -n "$VARG_API_KEY" ]; then
@@ -61,7 +63,7 @@ else
 fi
 ```
 
-- **200** -- the key works. Save it (step 1b) and continue to the balance check.
+- **200** -- the key works. Save it (step 1c) and continue to the balance check.
 - **401** -- the key was revoked or mistyped. Tell the user, then do step 1a.
 - **no key found** -- do step 1a.
 
@@ -69,9 +71,30 @@ Some agent shells don't keep variables between commands. If `$VARG_API_KEY` is e
 
 ```bash
 [ -n "${VARG_API_KEY:-}" ] || export VARG_API_KEY=$(grep -o '"api_key"[^,}]*' ~/.varg/credentials 2>/dev/null | head -1 | cut -d'"' -f4)
+[ -n "${VARG_API_KEY:-}" ] || export VARG_API_KEY=$(VARG_API_KEY= npx -y @vargai/mcp token 2>/dev/null)
 ```
 
-### 1a. No key: one message to the user
+### 1a. No key: sign in through the browser
+
+When you run on the person's own computer (their terminal, not a cloud sandbox), sign them in with varg's browser sign-in: no key to make, copy or paste. Tell them in one line what is about to happen:
+
+> A varg sign-in page is opening in your browser: sign in, or create an account (a new one gets $2.00 (200 credits) free, about forty stills or a short clip), then click **Connect vargai CLI**.
+
+Then run the command below. It opens that page, waits up to 5 minutes for them to approve, and saves the sign-in to `~/.varg/credentials`, where every varg tool finds it. Give the command a timeout of at least 5 minutes, or run it in the background and wait for it to finish:
+
+```bash
+VARG_API_KEY= npx -y @vargai/mcp login
+```
+
+If no browser opens, it prints the link: give that link to the person. When it prints `Logged in`, re-run the step 1 block. The token lasts about an hour and renews itself; when a request returns 401 later in the session, load a fresh one:
+
+```bash
+export VARG_API_KEY=$(VARG_API_KEY= npx -y @vargai/mcp token)
+```
+
+If you run in a cloud sandbox (the browser's answer goes to the person's own computer, not to you), the command fails, or the person would rather use an API key, do step 1b.
+
+### 1b. Or an API key: one message to the user
 
 Ask once, with everything in a single message -- don't first ask whether they have a key, the steps are the same either way. Send them:
 
@@ -86,9 +109,9 @@ Ask once, with everything in a single message -- don't first ask whether they ha
 
 When they reply, re-run the step 1 block. Do NOT ask the user to paste the raw key into the chat, and don't ask them to `export` it -- an `export` in their terminal doesn't reach your already-running shell, but the credentials file does.
 
-### 1b. Save the key for next time
+### 1c. Save the key for next time
 
-If the key came from the environment or `.env`, save it to `~/.varg/credentials` so future sessions find it (skipped if the file already exists). Always reference `$VARG_API_KEY` -- never the raw value:
+A browser sign-in is already saved: skip this step for it, and keep its token out of `.env` (it expires within the hour). If the key came from the environment or `.env`, save it to `~/.varg/credentials` so future sessions find it (skipped if the file already exists). Always reference `$VARG_API_KEY` -- never the raw value:
 
 ```bash
 [ -f ~/.varg/credentials ] || (mkdir -p ~/.varg && umask 077 && printf '{"api_key":"%s"}\n' "$VARG_API_KEY" > ~/.varg/credentials)

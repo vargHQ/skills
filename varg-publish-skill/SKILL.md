@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "1.0.0"
+  version: "1.0.1"
   openclaw:
     requires:
       anyBins:
@@ -107,6 +107,7 @@ With the varg MCP: call `publish_skill` with the card fields. Without it:
 
 ```bash
 KEY="${VARG_API_KEY:-$(grep -o '"api_key"[^,}]*' ~/.varg/credentials 2>/dev/null | head -1 | cut -d'"' -f4)}"
+[ -n "$KEY" ] || KEY=$(VARG_API_KEY= npx -y @vargai/mcp token 2>/dev/null)   # a browser sign-in (npx -y @vargai/mcp login)
 curl -s -X POST https://api.varg.ai/v2/skills/submissions \
   -H "Authorization: Bearer $KEY" -H 'content-type: application/json' \
   -d '{"name":"…","summary":"…","source_url":"https://…","install":"…","use_when":["…"],"category":"…","tags":["…"],"via":"api"}'
