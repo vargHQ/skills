@@ -1284,7 +1284,7 @@
       "title": "Turn a selfie into a satirical woke profile set with GPT Image 2.6",
       "tagline": "One selfie becomes 11 satirical woke tiles, a 4:5 collage for X and an MP4, made on GPT Image 2.6 (aka Wokify).",
       "category": "formats",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "needs_key": true,
       "local": false,
       "cost": "~$0.78 per full set (measured)",

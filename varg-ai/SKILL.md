@@ -80,17 +80,19 @@ When you run on the person's own computer (their terminal, not a cloud sandbox),
 
 > A varg sign-in page is opening in your browser: sign in, or create an account (a new one gets $2.00 (200 credits) free, about forty stills or a short clip), then click **Connect vargai CLI**.
 
-Then run the command below. It opens that page, waits up to 5 minutes for them to approve, and saves the sign-in to `~/.varg/credentials`, where every varg tool finds it. Give the command a timeout of at least 5 minutes, or run it in the background and wait for it to finish:
+Then run the command below. It opens that page, waits up to 5 minutes for them to approve, and saves the sign-in to `~/.varg/credentials`, where the step 1 block, the varg CLI and the varg MCP server find it. Give the command a timeout of at least 5 minutes, or run it in the background and wait for it to finish:
 
 ```bash
 VARG_API_KEY= npx -y @vargai/mcp login
 ```
 
-If no browser opens, it prints the link: give that link to the person. When it prints `Logged in`, re-run the step 1 block. The token lasts about an hour and renews itself; when a request returns 401 later in the session, load a fresh one:
+If no browser opens, it prints the link: give that link to the person. When it prints `Logged in`, load its token, even if `$VARG_API_KEY` already holds a key that was refused (the empty `VARG_API_KEY=` makes the CLI read the new sign-in, not that value), and check it:
 
 ```bash
-export VARG_API_KEY=$(VARG_API_KEY= npx -y @vargai/mcp token)
+VARG_API_KEY=$(VARG_API_KEY= npx -y @vargai/mcp token) && export VARG_API_KEY && curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: Bearer $VARG_API_KEY" https://api.varg.ai/v2/billing/balance
 ```
+
+The token lasts about an hour and renews itself: when a request returns 401 later in the session, run that line again.
 
 If you run in a cloud sandbox (the browser's answer goes to the person's own computer, not to you), the command fails, or the person would rather use an API key, do step 1b.
 

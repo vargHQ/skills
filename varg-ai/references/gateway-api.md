@@ -8,7 +8,7 @@ The varg API at `api.varg.ai/v2` is a unified REST API for generating images, vi
 Authorization: Bearer varg_xxx
 ```
 
-Get your API key at https://varg.ai/dashboard/api, or sign in through the browser with `npx -y @vargai/mcp login` and send the token `npx -y @vargai/mcp token` prints (it lasts about an hour; run it again for a fresh one). Only `GET /v2/pricing` is public.
+Get your API key at https://varg.ai/dashboard/api, or sign in through the browser with `npx -y @vargai/mcp login` and send the token `VARG_API_KEY= npx -y @vargai/mcp token` prints (it lasts about an hour; run it again for a fresh one, with `VARG_API_KEY=` empty as shown, or a set value is printed back unchanged). Only `GET /v2/pricing` is public.
 
 ## Base URL
 

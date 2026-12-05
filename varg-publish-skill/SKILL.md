@@ -43,7 +43,7 @@ searchable by agents (the varg MCP `search_skills`, `varg.ai/how-to/api/search`)
 - **Where does it live?** The listing links a public https source (GitHub tree URL preferred). Local only → ask the
   person to push it first.
 - **How will you send it?** The varg MCP `publish_skill` tool if it is connected (best). Otherwise the API with
-  `VARG_API_KEY` (step 6). Neither → tell the person: `claude mcp add --transport http varg https://mcp.varg.ai/mcp`,
+  `VARG_API_KEY` or a browser sign-in (`npx -y @vargai/mcp login`, step 6). Neither → tell the person: `claude mcp add --transport http varg https://mcp.varg.ai/mcp`,
   or the form at https://varg.ai/how-to/publish.
 
 ## 1. Read the skill
