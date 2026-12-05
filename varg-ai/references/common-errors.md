@@ -162,6 +162,7 @@ const vid = Video({ ..., duration: 5 })
 - Check balance: `GET https://api.varg.ai/v2/billing/balance` (the `available` field)
 - Estimate before running: `POST /v2/estimate` with the same body
 - Use cheaper models (see [models.md](models.md))
+- Or ask the user to top up the difference at https://varg.ai/devs/billing (any amount from $5; 1 credit = $0.01 plus a 5.5% fee). Nothing is charged for a refused job.
 
 ---
 

@@ -21,7 +21,7 @@ claude plugin install varg@varg
 | Needs | a varg account (OAuth through the varg MCP) or `VARG_API_KEY` |
 | Uses | varg API, Seedance 2.5, Kling 4, Veo 3.1, Wan 3, Nano Banana 2.1, ElevenLabs v4, Lyria 3.5 |
 | Works in | Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and other Agent Skills tools |
-| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.0) |
+| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.1) |
 
 ## Ask your agent
 
