@@ -54,7 +54,7 @@ Then ask your agent in plain words, for example: *"Make a 60-second faceless You
 
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
 - `video-sound`: ~$0.01–0.02 per voice line, $0.01–0.06 per sound effect, $0.05 per 20 s music bed; mixing free.
-- `varg-ai`: ~$2–5 per typical short video.
+- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
 - `varg-dropship-reel`: ~$12.50 for the first reel, ~$8.60 per next product (tested).
 - Any agent that reads Agent Skills: Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and others ([install options](../../README.md#install)).
 

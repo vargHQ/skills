@@ -3,7 +3,7 @@
 
 **Turn a video request in any language into the best-matching agent skill, its install command and the options to offer, with no key.**
 
-**Price:** free on the main route, with no API key. Optional paid steps on the varg API: `varg-ai` (~$2–5 per typical short video), `varg-publish-skill` (free).
+**Price:** free on the main route, with no API key. Optional paid steps on the varg API: `varg-ai` (~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5), `varg-publish-skill` (free).
 
 <p><a href="../../how-to-make-ai-video/README.md"><img src="https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_45aff7612d54.webp" alt="On varg how to, the search box gets the request &quot;ugc ad with an ai actor holding my product&quot; and returns a UGC collection, skills and prompt cards ranked for it." width="480"></a></p>
 
@@ -44,7 +44,7 @@ Then ask your agent in plain words, for example: *"Which skill should I use to m
 ## What you need
 
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
-- `varg-ai`: ~$2–5 per typical short video.
+- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
 - `varg-publish-skill`: free.
 - Any agent that reads Agent Skills: Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and others ([install options](../../README.md#install)).
 

@@ -19,10 +19,10 @@ claude plugin install varg@varg
 |---|---|
 | Makes | MP4 clips, images, speech and music files |
 | Needs | a varg account (OAuth through the varg MCP) or `VARG_API_KEY` |
-| Typical cost | ~$2–5 per typical short video |
+| Typical cost | ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5 |
 | Uses | varg API, Seedance 2.5, Kling 4, Veo 3.1, Nano Banana 2.1, GPT Image 2.6, ElevenLabs v4, Lyria 3.5 |
 | Works in | Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and other Agent Skills tools |
-| Agent instructions | [SKILL.md](./SKILL.md) (v2.2.10) |
+| Agent instructions | [SKILL.md](./SKILL.md) (v2.2.11) |
 
 ## Ask your agent
 
