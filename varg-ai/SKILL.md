@@ -136,7 +136,7 @@ You should get `{"available": ..., "total_balance": ..., ...}` (values in credit
 **Make something with what is there before asking for money.** Price the request first with `POST /v2/estimate` (the same body as the generation call; nothing is created or charged). Then:
 
 - **It fits `available`**: say the price and go, within the [Spend rules](#spend-rules).
-- **It costs more than `available`**: don't stop at "top up first". In one message, offer what the balance covers now and say what the rest costs, make that part on the person's yes, show it, then give the top-up link. Often the whole job fits on a cheaper model: on a new account's $2.00, a 15-second video of three 5-second `wan_3` clips (~50 credits each at 720p), a voiceover (`eleven_v4`, a line is 1-2 credits) and the ffmpeg join (~5) comes to about 160 credits. Drafts on `minimax_h3_max_turbo` are ~20 per 5 seconds, stills 3-5 each (`flux_3_1_image`, `nano_banana_2_1`). One 5-second `seedance_2_5` clip at 720p is ~212, more than a new account has: keep it for after a top-up, and never swap models without asking (see the Spend rules).
+- **It costs more than `available`**: don't stop at "top up first". In one message, offer what the balance covers now and say what the rest costs, make that part on the person's yes, show it, then give the top-up link. Often the whole job fits on a cheaper model: on a new account's $2.00, a 15-second video of three 5-second `wan_3` clips (~50 credits each at 720p), a voiceover (`eleven_v4`, a line is 1-2 credits) and the ffmpeg join (~5) comes to about 160 credits. Drafts on `minimax_h3_max_turbo` are ~20 per 5 seconds, stills 3 each on `flux_3_1_image` and 5-8 on `nano_banana_2_1`. One 5-second `seedance_2_5` clip at 720p is ~212, more than a new account has: keep it for after a top-up, and never swap models without asking (see the Spend rules).
 - **`available` is 0**: say what the request costs and give the top-up link.
 
 There are no fixed credit packs any more: the user tops up any amount from $5 at **https://varg.ai/devs/billing**, at 1 credit = $0.01 plus a platform fee shown at checkout (5.5% with an 80¢ minimum, 8% for a team workspace). Say what the rest of the task costs and what is available, suggest a top-up that covers the difference, then re-check the balance after they pay. Quote amounts in dollars first, credits in brackets: "$2.12 (212 credits)".
@@ -186,7 +186,7 @@ Ranks are from the Artificial Analysis arenas. Details and alternatives: [models
 
 ## Quick Start
 
-Every generation call answers at once with a job (`{"id": "job_xxx", "status": "queued", ...}`). Poll `GET /v2/jobs/JOB_ID` every few seconds until `status` is `completed` (the file is at `output.outputs[0].url`) or `failed`. An image takes seconds, a 5-second clip one to five minutes.
+Every generation call answers at once with a job (`{"id": "job_xxx", "status": "queued", ...}`). Poll `GET /v2/jobs/JOB_ID` every few seconds until `status` is `completed` (the file is at `output.outputs[0].url`), `failed` or `cancelled`. An image takes seconds, a 5-second clip one to five minutes.
 
 ### One asset
 
@@ -216,7 +216,7 @@ curl -s -X POST https://api.varg.ai/v2/ffmpeg \
        "output_files": {"out_1": "video.mp4"}}'
 ```
 
-Use your clips' size in `scale=` (720:1280 for 9:16). Add clips as more `-i` inputs and `[n:v]` chains (`concat=n=` counts them). `-shortest` ends the video with the voice, so make the clips at least as long. `GET /v2/tools/ffmpeg` returns the full input schema; trims, crops, music under a voice and captions are in the FFmpeg recipes on varg how to (`https://varg.ai/how-to/api/search?q=ffmpeg`).
+Use your clips' size in `scale=` (720:1280 for 9:16). Add clips as more `-i` inputs and `[n:v]` chains (`concat=n=` counts them), and point `-map` at the voice's own input: inputs count from 0, so with three clips before it the voice is `3:a`. `-shortest` ends the video with the voice, so make the clips at least as long. `GET /v2/tools/ffmpeg` returns the full input schema; trims, crops, music under a voice and captions are in the FFmpeg recipes on varg how to (`https://varg.ai/how-to/api/search?q=ffmpeg`).
 
 ## Existing TSX code (legacy)
 
