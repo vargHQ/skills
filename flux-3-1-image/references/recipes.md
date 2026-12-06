@@ -9,6 +9,8 @@ made by varg). Prices are what varg charged.
 
 Images: `https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/<file>`.
 
+The same recipes as a public list with images, a JSON file and a website: [vargHQ/awesome-flux-3-1-prompts](https://github.com/vargHQ/awesome-flux-3-1-prompts/blob/main/README.md) ([varghq.github.io/awesome-flux-3-1-prompts](https://varghq.github.io/awesome-flux-3-1-prompts/)).
+
 ## 1. Edit one thing, keep every other pixel
 
 BFL's thread showed a street turned to night and a single chair recoloured
