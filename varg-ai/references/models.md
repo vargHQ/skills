@@ -22,8 +22,8 @@ All prices are in credits; 1 credit is $0.01 on every plan. Quote them to the us
 | Image (fastest, precise edits) | `flux_3_1_image` | ~3 (1K), ~6 (2K), ~28 (4K) | Black Forest Labs, Dec 2026: ~3 s an image, edits that change only what you ask, up to 10 consistent references. `flux_3_1_image_fast` is half the price (~2 / 4 / 11). New, not ranked yet. |
 | Image (cheap) | `muse_image` / `grok_imagine_image` | ~1 / ~3 | Muse is #8 T2I for about 1 credit. |
 | Image (logos, SVG) | `ideogram_vector` | ~14+ | Editable SVG output. |
-| Speech (default) | `eleven_v4` | ~84 per typical line | #2 TTS arena (tied with #1), 90+ languages, audio tags. |
-| Speech (fast, cheap) | `eleven_v4_turbo` | ~42 per typical line | **#1 TTS arena**, ~100 ms latency, half the price of v4. |
+| Speech (default) | `eleven_v4` | ~8 per 1,000 characters (a line is 1-2) | #2 TTS arena (tied with #1), 90+ languages, audio tags. |
+| Speech (fast, cheap) | `eleven_v4_turbo` | ~4 per 1,000 characters (a line is about 1) | **#1 TTS arena**, ~100 ms latency, half the price of v4. |
 | Background music | `mureka_9_5` | ~25 | Instrumental only, the best non-Suno model on the instrumental board. Use it as the BGM bed. |
 | Song with vocals/lyrics | `lyria_3_5` | ~11 | Full songs up to ~3 min. Without "instrumental" in the prompt it may add vocals. |
 | Talking head (image + audio) | `veed_fabric_1_0` | ~160-470 | Simplest pipeline; `TalkingHead` component supports it. |
@@ -232,17 +232,17 @@ Most models support all standard ratios. Veo 3.1 and Omni Flash support only 16:
 
 ## Speech Models
 
-Use with `varg.speechModel("id")`. Speech is billed per character; the credits below are for a typical sentence or two. Use `POST /v2/estimate` with your actual `text` for the real price.
+Use with `varg.speechModel("id")`. Speech is billed per character, at least 1 credit a call. The credits below are per 1,000 characters, about a minute of speech: a typical line costs 1-2. Use `POST /v2/estimate` with your actual `text` for the real price.
 
-| Model ID | Credits (~) | Rank / notes |
+| Model ID | Credits per 1,000 characters | Rank / notes |
 |----------|-------------|--------------|
-| `eleven_v4_turbo` | ~42 | **#1 TTS arena.** ~100 ms latency, half the price of v4. |
-| `eleven_v4` | ~84 | #2 (tied with Turbo). Most expressive: 90+ languages, audio tags such as `[whispers]` and `[laughs]`, voice clones. **Default.** |
-| `gemini_3_8_flash_tts` | ~48 | #5. 130 languages, 30 voices, style instructions, two-speaker dialogue. |
-| `gemini_3_8_flash_lite_tts` | ~32 | Cheap: 101 languages. |
-| `eleven_v3` | ~210 | Previous gen (#20). v4 is better and cheaper. |
-| `eleven_multilingual_v2` | ~210 | Legacy. |
-| `eleven_turbo_v2_5` / `eleven_flash_v2_5` | ~105 | Legacy fast models. Use `eleven_v4_turbo`. |
+| `eleven_v4_turbo` | ~4 | **#1 TTS arena.** ~100 ms latency, half the price of v4. |
+| `eleven_v4` | ~8 | #2 (tied with Turbo). Most expressive: 90+ languages, audio tags such as `[whispers]` and `[laughs]`, voice clones. **Default.** |
+| `gemini_3_8_flash_tts` | ~4.5 | #5. 130 languages, 30 voices, style instructions, two-speaker dialogue. |
+| `gemini_3_8_flash_lite_tts` | ~3 | Cheap: 101 languages. |
+| `eleven_v3` | ~10 | Previous gen (#20). v4 is better and cheaper. |
+| `eleven_multilingual_v2` | ~10 | Legacy. |
+| `eleven_turbo_v2_5` / `eleven_flash_v2_5` | ~5 | Legacy fast models. Use `eleven_v4_turbo`. |
 ### Available Voices
 
 ElevenLabs default (premade) voices. Pass the `voice_id` directly in the `voice` prop.

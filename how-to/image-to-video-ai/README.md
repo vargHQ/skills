@@ -3,7 +3,7 @@
 
 **Turn any photo into a moving clip on Seedance 2.5, Kling 4, Veo 3.1 or Wan 3 with one varg key, or into a looping GIF.**
 
-**Typical cost** with `varg-ai`: ~$2–5 per typical short video. Models are billed at provider price, and the agent shows an estimate before you pay.
+**Typical cost** with `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5. Models are billed at provider price, and the agent shows an estimate before you pay.
 
 <p><a href="../../varg-ai/README.md"><img src="https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_d85558840d5b.webp" alt="A quick reel of varg generations: a cat pilot grinning in a vintage plane above golden clouds, an elephant carrying a glowing observatory under the aurora, a white sneaker in an orange dust burst and a claymation supplement jar." width="480"></a></p>
 
@@ -51,7 +51,7 @@ Then ask your agent in plain words, for example: *"Animate this photo into a 5-s
 ## What you need
 
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
-- `varg-ai`: ~$2–5 per typical short video.
+- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
 - `kling-4-prompting`: ~$2.36 (15 s, 720p) to ~$7.05 (30 s, 1080p) per take.
 - `gpt-image-gif`: ~$0.03–0.07 per GIF (measured).
 - `varg-occasion-video`: ~$2.80 per 8 s invitation clip, ~$0.79 per 5 s old-photo clip (tested).

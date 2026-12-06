@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.10"
+  version: "2.2.11"
   openclaw:
     requires:
       env:
@@ -40,11 +40,11 @@ varg's TSX/JSX composition (`vargai/react`: `<Render>`, `<Clip>`, `Video({...})`
 
 ## Updates
 
-This skill is version **2.2.10**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
+This skill is version **2.2.11**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
 
 ## Setup (REQUIRED before first use)
 
-Before generating anything, find an API key and determine rendering mode.
+Before generating anything, find an API key, check the balance and pick how to make it.
 **Do NOT run the old interactive commands** `bunx vargai init` or `bunx vargai login`: they wait for typed input, which agents cannot provide, and their email (OTP) login is disabled server-side (`/api/auth/cli/send-otp` returns 403, so don't call it). varg's browser sign-in, `npx -y @vargai/mcp login` (step 1a), is a different command and needs no typing in the terminal.
 
 ### 1. Find an API key (before asking the user anything)
@@ -131,31 +131,39 @@ For local render (bun auto-loads `.env`), also add it to the project `.env` -- o
 curl -s -H "Authorization: Bearer $VARG_API_KEY" https://api.varg.ai/v2/billing/balance
 ```
 
-You should get `{"available": ..., "total_balance": ..., ...}` (values in credits; 1 credit is $0.01). If `available` is 0 (or too low for the user's task), the user needs credits before generating anything. A typical short video costs $2-$5 (200-500 credits).
+You should get `{"available": ..., "total_balance": ..., ...}` (values in credits; 1 credit is $0.01). A new account gets $2.00 (200 credits) free.
 
-There are no fixed credit packs any more: the user tops up any amount from $5 at **https://varg.ai/devs/billing**, at 1 credit = $0.01 plus a platform fee shown at checkout (5.5% with an 80¢ minimum, 8% for a team workspace). Say what the task costs and what is available, suggest a top-up that covers the difference, then re-check the balance after they pay. Quote amounts in dollars first, credits in brackets: "$2.12 (212 credits)".
+**Make something with what is there before asking for money.** Price the request first with `POST /v2/estimate` (the same body as the generation call; nothing is created or charged). Then:
 
-A job the balance cannot cover is refused at submission with a 402 and is not charged. The 402's `error.details.top_up_url` signs the user in and opens the top-up for the right account with the shortfall filled in: give them that link. A cloud render can also stop later with `insufficient_balance` (status `failed`, no link) when a step is not covered: the steps that already ran are charged and kept. Have the user top up at https://varg.ai/devs/billing, then `POST /v2/jobs/JOB_ID/retry` (cached steps are reused for free).
+- **It fits `available`**: say the price and go, within the [Spend rules](#spend-rules).
+- **It costs more than `available`**: don't stop at "top up first". In one message, offer what the balance covers now and say what the rest costs, make that part on the person's yes, show it, then give the top-up link. Often the whole job fits on a cheaper model: on a new account's $2.00, a 15-second video of three 5-second `wan_3` clips (~50 credits each at 720p), a voiceover (`eleven_v4`, a line is 1-2 credits) and the ffmpeg join (~5) comes to about 160 credits. Drafts on `minimax_h3_max_turbo` are ~20 per 5 seconds, stills 3-5 each (`flux_3_1_image`, `nano_banana_2_1`). One 5-second `seedance_2_5` clip at 720p is ~212, more than a new account has: keep it for after a top-up, and never swap models without asking (see the Spend rules).
+- **`available` is 0**: say what the request costs and give the top-up link.
 
-### 2. Determine rendering mode
+There are no fixed credit packs any more: the user tops up any amount from $5 at **https://varg.ai/devs/billing**, at 1 credit = $0.01 plus a platform fee shown at checkout (5.5% with an 80¢ minimum, 8% for a team workspace). Say what the rest of the task costs and what is available, suggest a top-up that covers the difference, then re-check the balance after they pay. Quote amounts in dollars first, credits in brackets: "$2.12 (212 credits)".
 
-| bun | ffmpeg | Mode |
-|-----|--------|------|
-| No  | No     | **Cloud Render** -- read [cloud-render.md](references/cloud-render.md) |
-| Yes | No     | **Cloud Render** -- read [cloud-render.md](references/cloud-render.md) |
-| Yes | Yes    | **Local Render** (recommended) -- read [local-render.md](references/local-render.md) |
+A job the balance cannot cover is refused at submission with a 402 and is not charged. The 402's `error.details.top_up_url` signs the user in and opens the top-up for the right account with the shortfall filled in: give them that link, next to the same request on a model the balance does cover (price it with `POST /v2/estimate`). A cloud render can also stop later with `insufficient_balance` (status `failed`, no link) when a step is not covered: the steps that already ran are charged and kept. Have the user top up at https://varg.ai/devs/billing, then `POST /v2/jobs/JOB_ID/retry` (cached steps are reused for free).
+
+### 2. Pick how to make it
+
+curl is enough for all of it: no bun or ffmpeg needed on the machine.
+
+| The request | How |
+|---|---|
+| One image, clip, voiceover or song | One call to `POST /v2/{image,video,speech,music}` (see the [Quick Start](#quick-start)) |
+| A video of several shots (ad, short, slideshow, music video) | Generate each shot, the voice and the music as separate calls, then cut, join, mix and caption them with `POST /v2/ffmpeg` ([Quick Start](#a-video-from-several-clips)) |
+| Existing TSX/JSX code (`<Render>`, `<Clip>`) | The legacy TSX render, cloud ([cloud-render.md](references/cloud-render.md)) or local with bun + ffmpeg ([local-render.md](references/local-render.md)). Don't write new TSX |
 
 ## Critical Rules
 
 Everything you know about varg is likely outdated. Always verify against this skill and its references before writing code.
 
 1. **Never guess model IDs** -- consult [models.md](references/models.md) for current models, pricing, and constraints. If the user names a model that is not there, read `https://varg.ai/models/llms.txt`, then that model's spec at `https://varg.ai/models/<id>.md`. `sora_2*` is discontinued.
-2. **Function calls for media, JSX for composition** -- `Image({...})` creates media, `<Clip>` composes timeline. Never write `<Image prompt="..." />`.
+2. **Existing TSX only: function calls for media, JSX for composition** -- `Image({...})` creates media, `<Clip>` composes timeline. Never write `<Image prompt="..." />`.
 3. **Cache is sacred** -- identical prompt + params = instant cache hit that costs 0 credits. When iterating, keep unchanged prompts EXACTLY the same. Never clear cache.
 4. **Images in Video** -- ONE image in `Video({ prompt: { images: [img] } })` is the first frame (image-to-video). Several images are *references*, and only models that take references accept them (`seedance_2_5`, `wan_3`, `kling_v4`, `omni_flash_1_1`, `grok_imagine_1_5`, `minimax_h3_max`). Other models fail.
 5. **Duration constraints differ by model** -- seedance_2_5: integer 4-30s. wan_3: 2-30s. kling_v4: 3-30s. veo_3_1: only 4, 6 or 8. kling_v2_5: ONLY 5 or 10. Check [models.md](references/models.md).
 6. **Native audio = `audio: "native"`** on `Video()`. Provider options must be **namespaced by provider**: `providerOptions: { varg: { fal: { ... } } }`. A flat `providerOptions: { varg: { generate_audio: true } }` is silently dropped by the API, and you get a silent video.
-7. **Renders cost credits** -- a typical 3-clip video costs ~300-800 credits depending on the video model (wan_3 vs seedance_2_5). Iterate with `--preview` (local), cheap draft models (`minimax_h3_max_turbo`, `grok_imagine_1_5_lite`) and 720p. Render 1080p only for the final. Follow the [Spend rules](#spend-rules).
+7. **Videos cost credits** -- three 5-second clips at 720p plus a voiceover, music and the join cost ~180 credits on `wan_3` and ~670 on `seedance_2_5`. Iterate with cheap draft models (`minimax_h3_max_turbo`, `grok_imagine_1_5_lite`) and 720p. Render 1080p only for the final. Follow the [Spend rules](#spend-rules).
 8. **API key hygiene** -- Never write a raw API key value into a bash command. Load keys into `$VARG_API_KEY` with the setup snippets (from env, `~/.varg/credentials`, or `.env`) and use `$VARG_API_KEY` in all subsequent commands -- never `echo` or `cat` the key itself. This prevents keys from leaking into conversation context and terminal history.
 
 ### Default Models (October 2026)
@@ -165,20 +173,56 @@ Ranks are from the Artificial Analysis arenas. Details and alternatives: [models
 | Need | Use | ~Credits |
 |---|---|---|
 | Video, hero shots (T2V/I2V, refs, 4-30s, native audio) | `seedance_2_5` | 210 per 5s 720p |
-| Video, best value (#1 T2V, 2-30s) | `wan_3` | 53 per 5s 720p |
+| Video, best value (#1 T2V, 2-30s) | `wan_3` | ~50 per 5s 720p |
 | Video, long multi-shot (up to 30s) | `kling_v4` | 82 per 5s 720p |
-| Video drafts | `minimax_h3_max_turbo` | 42 per 5s |
-| Image, generation and editing / character consistency | `nano_banana_2_1` | 8 |
+| Video drafts | `minimax_h3_max_turbo` | ~20 per 5s (42 at 1080P) |
+| Image, generation and editing / character consistency | `nano_banana_2_1` | 5-8 |
 | Image, top quality / dense text | `gpt_image_2_6` | 3-6 |
 | Image, fastest (~3 s), one-change edits, up to 10 refs | `flux_3_1_image` (`flux_3_1_image_fast` half price) | 3 / 2 |
-| Speech | `eleven_v4` (or `eleven_v4_turbo`, #1 and half price) | 84 / 42 |
+| Speech | `eleven_v4` (or `eleven_v4_turbo`, #1 and half price) | 8 / 4 per 1,000 characters (a line is 1-2) |
 | Background music (instrumental) | `mureka_9_5` | 25 |
 | Song with vocals | `lyria_3_5` | 11 |
 | Talking head (image + audio) | `veed_fabric_1_0` | 160-470 |
 
 ## Quick Start
 
-### Cloud Render (no bun/ffmpeg needed)
+Every generation call answers at once with a job (`{"id": "job_xxx", "status": "queued", ...}`). Poll `GET /v2/jobs/JOB_ID` every few seconds until `status` is `completed` (the file is at `output.outputs[0].url`) or `failed`. An image takes seconds, a 5-second clip one to five minutes.
+
+### One asset
+
+```bash
+curl -s -X POST https://api.varg.ai/v2/image \
+  -H "Authorization: Bearer $VARG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "nano_banana_2_1", "prompt": "a cabin in the mountains at sunset", "aspect_ratio": "16:9"}'
+
+curl -s https://api.varg.ai/v2/jobs/JOB_ID -H "Authorization: Bearer $VARG_API_KEY"
+```
+
+Video, speech and music work the same way: `POST /v2/video` (`model`, `prompt`, `duration`, `aspect_ratio`, a start frame in `files`), `POST /v2/speech` (`model`, `text`, `voice`) and `POST /v2/music` (`model`, `prompt`, `duration`). Bodies: [gateway-api.md](references/gateway-api.md). Models and limits: [models.md](references/models.md).
+
+### A video from several clips
+
+1. Make each clip as its own job, the same way: for example `{"model": "wan_3", "prompt": "...", "duration": 5, "aspect_ratio": "16:9"}` to `POST /v2/video`, and the voiceover with `POST /v2/speech`. Wait until each is `completed`.
+2. Join them with the ffmpeg tool, one more job (~5 credits). This one scales both clips to 1280x720, joins them and lays the voiceover under the picture:
+
+```bash
+curl -s -X POST https://api.varg.ai/v2/ffmpeg \
+  -H "Authorization: Bearer $VARG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "ffmpeg",
+       "command": "-i {{in_1}} -i {{in_2}} -i {{in_3}} -filter_complex \"[0:v]scale=1280:720,setsar=1,fps=24[a];[1:v]scale=1280:720,setsar=1,fps=24[b];[a][b]concat=n=2:v=1:a=0[v]\" -map \"[v]\" -map 2:a -c:v libx264 -c:a aac -shortest {{out_1}}",
+       "input_files": {"in_1": "CLIP_1_URL", "in_2": "CLIP_2_URL", "in_3": "VOICE_URL"},
+       "output_files": {"out_1": "video.mp4"}}'
+```
+
+Use your clips' size in `scale=` (720:1280 for 9:16). Add clips as more `-i` inputs and `[n:v]` chains (`concat=n=` counts them). `-shortest` ends the video with the voice, so make the clips at least as long. `GET /v2/tools/ffmpeg` returns the full input schema; trims, crops, music under a voice and captions are in the FFmpeg recipes on varg how to (`https://varg.ai/how-to/api/search?q=ffmpeg`).
+
+## Existing TSX code (legacy)
+
+Only for a project that already has TSX/JSX video code (`<Render>`, `<Clip>`). Never start a new video this way.
+
+### Cloud Render (existing TSX)
 
 ```bash
 # Submit TSX code to the render service — returns a job: {"id": "job_xxx", "status": "queued", ...}
@@ -194,7 +238,7 @@ curl -s https://api.varg.ai/v2/jobs/JOB_ID \
 
 Full details: [cloud-render.md](references/cloud-render.md)
 
-### Local Render (bun + ffmpeg)
+### Local Render (existing TSX, bun + ffmpeg)
 
 ```tsx
 /** @jsxImportSource vargai */
@@ -223,20 +267,7 @@ bunx vargai@0.4.0-alpha124 render video.tsx --verbose   # full render (costs cre
 
 Full details: [local-render.md](references/local-render.md)
 
-### Single Asset (no video composition)
-
-For one-off images, videos, speech, or music without building a multi-clip template:
-
-```bash
-curl -X POST https://api.varg.ai/v2/image \
-  -H "Authorization: Bearer $VARG_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model": "nano_banana_2_1", "prompt": "a sunset over mountains"}'
-```
-
-Full API reference: [gateway-api.md](references/gateway-api.md)
-
-## How to Write Video Code
+## How TSX Video Code Works (existing TSX only)
 
 Video code has two layers: **media generation** (function calls) and **composition** (JSX).
 
@@ -291,7 +322,7 @@ Both modes use `varg.*` for all models. The only difference is imports:
 
 ## Cost & Iteration
 
-- **Prices are in credits.** Typical prices: nano_banana_2_1 image ≈ 8, gpt_image_2_6 (high) ≈ 6, seedance_2_5 5s 720p ≈ 210, wan_3 5s 720p ≈ 53, eleven_v4 line ≈ 84, mureka_9_5 track ≈ 25. Live catalog: `GET https://api.varg.ai/v2/pricing` (no auth). Every model spec: `https://varg.ai/models/llms.txt`. Estimate any request: `POST /v2/estimate`.
+- **Prices are in credits.** Typical prices: nano_banana_2_1 image ≈ 5-8, gpt_image_2_6 (high) ≈ 6, seedance_2_5 5s 720p ≈ 212, wan_3 5s 720p ≈ 50, eleven_v4 ≈ 8 per 1,000 characters (a line is 1-2), mureka_9_5 track ≈ 23, an ffmpeg step ≈ 5. Live catalog: `GET https://api.varg.ai/v2/pricing` (no auth). Every model spec: `https://varg.ai/models/llms.txt`. Estimate any request: `POST /v2/estimate`.
 - **Cache saves credits.** Keep unchanged prompts character-for-character identical across iterations.
 - **Preview first** (local mode only): `--preview` generates free placeholders to validate structure.
 - Full pricing: [models.md](references/models.md)
@@ -311,13 +342,13 @@ Load these on demand based on what you need:
 
 | Need | Reference | When to load |
 |------|-----------|-------------|
-| Render via API | [cloud-render.md](references/cloud-render.md) | No bun/ffmpeg, or user wants cloud rendering |
-| Render locally | [local-render.md](references/local-render.md) | bun + ffmpeg available |
+| TSX render via API | [cloud-render.md](references/cloud-render.md) | Existing TSX code only |
+| TSX render locally | [local-render.md](references/local-render.md) | Existing TSX code only (bun + ffmpeg) |
 | Patterns & workflows | [recipes.md](references/recipes.md) | Talking head, character consistency, slideshow, lipsync |
 | Model selection | [models.md](references/models.md) | Choosing models, checking prices, duration constraints |
 | Component props | [components.md](references/components.md) | Need detailed props for any component |
 | Better prompts | [prompting.md](references/prompting.md) | User wants cinematic / high-quality results |
-| REST API | [gateway-api.md](references/gateway-api.md) | Single-asset generation or Render API details |
+| REST API | [gateway-api.md](references/gateway-api.md) | Every generation call, ffmpeg, jobs, estimates, files |
 | Debugging | [common-errors.md](references/common-errors.md) | Something failed or produced unexpected results |
 | Full examples | [templates.md](references/templates.md) | Need complete copy-paste-ready templates |
 | BYOK keys | [byok.md](references/byok.md) | Own provider API keys (BYOK): not available in v2 |
