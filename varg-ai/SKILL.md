@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.11"
+  version: "2.2.12"
   openclaw:
     requires:
       env:
@@ -40,7 +40,7 @@ varg's TSX/JSX composition (`vargai/react`: `<Render>`, `<Clip>`, `Video({...})`
 
 ## Updates
 
-This skill is version **2.2.11**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
+This skill is version **2.2.12**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
 
 ## Setup (REQUIRED before first use)
 
@@ -141,7 +141,7 @@ You should get `{"available": ..., "total_balance": ..., ...}` (values in credit
 
 There are no fixed credit packs any more: the user tops up any amount from $5 at **https://varg.ai/devs/billing**, at 1 credit = $0.01 plus a platform fee shown at checkout (5.5% with an 80¢ minimum, 8% for a team workspace). Say what the rest of the task costs and what is available, suggest a top-up that covers the difference, then re-check the balance after they pay. Quote amounts in dollars first, credits in brackets: "$2.12 (212 credits)".
 
-A job the balance cannot cover is refused at submission with a 402 and is not charged. The 402's `error.details.top_up_url` signs the user in and opens the top-up for the right account with the shortfall filled in: give them that link, next to the same request on a model the balance does cover (price it with `POST /v2/estimate`). A cloud render can also stop later with `insufficient_balance` (status `failed`, no link) when a step is not covered: the steps that already ran are charged and kept. Have the user top up at https://varg.ai/devs/billing, then `POST /v2/jobs/JOB_ID/retry` (cached steps are reused for free).
+A job the balance cannot cover is refused at submission with a 402 and is not charged. The 402's `error.details.top_up_url` signs the user in and opens the top-up for the right account with the shortfall filled in: give them that link, next to the same request on a model the balance does cover: `error.details.alternatives` lists up to three (`model`, `name`, `credits`, `usd`), priced for this very request. Offer them and run one only if the person picks it. A cloud render can also stop later with `insufficient_balance` (status `failed`, no link) when a step is not covered: the steps that already ran are charged and kept. Have the user top up at https://varg.ai/devs/billing, then `POST /v2/jobs/JOB_ID/retry` (cached steps are reused for free).
 
 ### 2. Pick how to make it
 
