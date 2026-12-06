@@ -160,7 +160,8 @@ const vid = Video({ ..., duration: 5 })
 
 **Fix**:
 - `details` carries `shortfall_usd` and `top_up_url`. Tell the user the price, the balance and the shortfall, and give them `top_up_url`: it signs them in and opens the top-up for the right account with the shortfall filled in (any amount from $5; 1 credit = $0.01 plus a 5.5% fee). Without that field, they top up at https://varg.ai/devs/billing.
-- Or pick a cheaper model, a shorter clip or a lower resolution (see [models.md](models.md)). Estimate first with `POST /v2/estimate` (same body) and compare with `GET https://api.varg.ai/v2/billing/balance` (the `available` field).
+- `details.alternatives` (image, video and music jobs) lists up to three lower-cost models that fit the balance for this very request, dearest first: `[{"model": "wan_3", "name": "Wan 3.0", "credits": 50, "usd": 0.5}, ...]`. Offer them next to the top-up link and run one only if the user picks it; the same body with that `model` goes through. The field is left out when no other model covers the request as asked, or the request carries model-specific `provider_options`.
+- Or a shorter clip or a lower resolution (see [models.md](models.md)). Estimate first with `POST /v2/estimate` (same body) and compare with `GET https://api.varg.ai/v2/billing/balance` (the `available` field).
 
 ---
 

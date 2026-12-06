@@ -375,7 +375,7 @@ All errors use one envelope:
 |--------|------|---------|
 | 400 | `invalid_request`, `invalid_json` | Malformed body |
 | 401 | `unauthorized` | Invalid or missing API key |
-| 402 | `insufficient_balance` | Balance too low to reserve estimated cost; nothing charged. `details.top_up_url` is the link where the user adds the shortfall |
+| 402 | `insufficient_balance` | Balance too low to reserve estimated cost; nothing charged. `details.top_up_url` is the link where the user adds the shortfall; `details.alternatives` lists up to three lower-cost models that fit this request (image, video, music) |
 | 404 | `model_not_found`, `tool_not_found`, `job_not_found`, `file_not_found` | Unknown resource |
 | 409 | — | Job already terminal (cancel/refresh) |
 | 413 | `file_too_large` | Upload over 200MB |
