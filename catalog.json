@@ -103,8 +103,9 @@
     },
     {
       "id": "models",
-      "title": "Model guides: Kling 4, Seedance, GPT Image 2.6",
+      "title": "Model guides: Kling 4, Seedance, GPT Image 2.6, FLUX 3.1",
       "skills": [
+        "flux-3-1-image",
         "gpt-image-2-6",
         "gpt-image-gif",
         "gpt-image-markup-edit",
@@ -846,6 +847,46 @@
         "alt": "A board of four cinematic references, a woman reading by a lamp, a warmly lit dinner, a modern house at dusk and a sunlit pool, then each reference in turn."
       },
       "description": "Find real, human-made references before anything is made, for AI image, video and music and for video made with code. Turns a request into one query pack per job (light first, then framing, people, location, texture, type, motion, palette, music and a \"never\" board), searches each source in its own words, opens everything it keeps, proves who made it, measures what code can measure, checks light with an LLM judge, and hands a person three candidates per job. Use when someone says \"find references\", \"reference board\", \"what should this look like\", \"lighting reference\", \"framing reference\", \"texture reference\", \"font reference\", \"motion reference\", \"casting reference\", \"music reference\", \"moodboard references\", \"make it not look like AI\", \"avoid slop\", \"rank these references\", or starts a video with no look yet. Not for writing the look from chosen references (video-moodboard, varg-video-prompting), building the cast (character-passport) or downloading one known link (media-download)."
+    },
+    {
+      "name": "flux-3-1-image",
+      "title": "How to use FLUX 3.1 Image — edits that keep every other pixel, 10 references, prices",
+      "tagline": "A photo or prompt becomes an edit that leaves the rest untouched, one scene from up to 10 references, or a laid-out poster, at 2-3 credits an image.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "~$0.02–0.03 per image at 1K (measured)",
+      "output": "Edited photos, multi-reference scenes and laid-out posters",
+      "stack": [
+        "FLUX 3.1 Image",
+        "varg API",
+        "varg MCP",
+        "fal"
+      ],
+      "keywords": [
+        "flux 3.1",
+        "flux 3.1 image",
+        "flux 3.1 prompts",
+        "flux 3.1 api",
+        "flux image editing",
+        "flux 3.1 vs nano banana",
+        "multi reference image generation",
+        "black forest labs flux 3.1"
+      ],
+      "use_cases": [
+        "use-flux-3-1-image"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/flux-3-1-image/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/flux-3-1-image/README.md",
+      "how_to": "https://varg.ai/how-to/skills/flux-3-1-image",
+      "install": "npx skills add vargHQ/skills --skill flux-3-1-image",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_2c48cd0dcbb4.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_3214d0f23410.jpg",
+        "alt": "FLUX 3.1 Image outputs crossfade: a grey sofa turned emerald velvet with the room unchanged, a sleeping cat added, five pets on one holiday card, a coconut milk landing page, a nebula knitted into a blanket and a street turned to night."
+      },
+      "description": "Guide to Black Forest Labs' FLUX 3.1 Image on varg (flux_3_1_image and flux_3_1_image_fast): Quality vs Fast, 1K/2K/4K and how to ask for them, edits that leave every other pixel untouched (measured), up to 10 reference images for one consistent person, product or pet, layouts placed with bounding boxes, readable text, measured prices and times next to Nano Banana 2.1 and GPT Image 2.6, the exact varg MCP and REST calls, and the prompts that spread on X in launch week, each credited to its author. Use when someone asks for FLUX 3.1, flux 3.1 image, BFL's newest model, a fast or cheap image model, an edit that must not change the rest of the photo, several reference images in one picture, a poster laid out box by box, or how to prompt, size or price FLUX 3.1. Not for FLUX 3 video (flux_3) or for animating the result (varg-ai)."
     },
     {
       "name": "footage-effects",
@@ -1636,6 +1677,7 @@
       ],
       "use_cases": [
         "product-photo-to-video",
+        "use-flux-3-1-image",
         "ai-virtual-try-on-video"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/product-photo-to-video/SKILL.md",
@@ -2166,6 +2208,7 @@
         "image-to-video-ai",
         "make-a-faceless-youtube-video",
         "add-ai-voiceover-to-video",
+        "use-flux-3-1-image",
         "claude-code-video-skills"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/varg-ai/SKILL.md",
@@ -2439,6 +2482,7 @@
         "make-an-ai-talking-avatar-video",
         "make-an-ai-influencer",
         "consistent-character-ai-video",
+        "use-flux-3-1-image",
         "make-game-sprite-sheets-with-ai",
         "ai-virtual-try-on-video",
         "make-ai-parody-videos"
@@ -4101,6 +4145,34 @@
       ],
       "page": "https://github.com/vargHQ/skills/blob/main/how-to/gpt-image-2-6/README.md",
       "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/gpt-image-2-6/README.md"
+    },
+    {
+      "slug": "use-flux-3-1-image",
+      "title": "How to use FLUX 3.1 Image: edits, 10 references and prompts",
+      "one_liner": "Edit one thing in a photo and keep every other pixel, put up to 10 reference images into one scene, or lay out a poster box by box with Black Forest Labs' FLUX 3.1 Image, at 2-3 credits an image on varg.",
+      "start_with": "flux-3-1-image",
+      "skills": [
+        "flux-3-1-image",
+        "varg-ai",
+        "varg-character-design",
+        "product-photo-to-video"
+      ],
+      "queries": [
+        "flux 3.1",
+        "flux 3.1 image",
+        "flux 3.1 prompts",
+        "flux 3.1 api",
+        "flux 3.1 vs nano banana",
+        "flux 3.1 fast vs quality",
+        "flux image editing",
+        "flux image editor",
+        "edit photo without changing the rest ai",
+        "multi reference image generation",
+        "black forest labs flux 3.1",
+        "flux 3.1 pricing"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-flux-3-1-image/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-flux-3-1-image/README.md"
     },
     {
       "slug": "make-videos-with-claude-fable-5-2",

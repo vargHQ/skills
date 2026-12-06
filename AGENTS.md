@@ -13,7 +13,7 @@ vargHQ/skills is a library of Agent Skills for AI video, image, voice and music.
 Generate with the varg MCP (`https://mcp.varg.ai/mcp`, OAuth) or `VARG_API_KEY` against `https://api.varg.ai/v2`. Current model ids, inputs and limits: https://varg.ai/models/llms.txt.
 
 <!-- index:start -->
-## Which skill for which task (83 skills)
+## Which skill for which task (84 skills)
 
 | The person wants | Install and read first | Then | Guide |
 |---|---|---|---|
@@ -35,6 +35,7 @@ Generate with the varg MCP (`https://mcp.varg.ai/mcp`, OAuth) or `VARG_API_KEY` 
 | Kling & Seedance prompts: Turn an idea into shots that come out right in one or two takes: pick Kling 4 or Seedance 2.5 per shot, then prompt it from approved stills. | `varg-video-prompting` | `video-animate`, `kling-4-prompting`, `kling-4-keyframe-film`, `kling-4-action-montage`, `media-judge` | [how-to/kling-4-and-seedance-prompt-guide](how-to/kling-4-and-seedance-prompt-guide/README.md) |
 | Voiceover & sound: Turn a script and a cut into a finished soundtrack: an auditioned AI voice, SFX on the right frame, music with a quiet part, a measured mix. | `video-sound` | `video-script`, `video-asset-sources`, `varg-ai` | [how-to/add-ai-voiceover-to-video](how-to/add-ai-voiceover-to-video/README.md) |
 | GPT Image 2.6: Turn a prompt or photo into GPT Image 2.6 posters and infographics, precise spot edits, looping GIFs, sticker packs or game sprite sheets. | `gpt-image-2-6` | `gpt-image-markup-edit`, `gpt-image-gif`, `gpt-image-sticker-pack`, `gpt-image-sprite-sheet`, `make-a-woke-profile-with-chatgpt` | [how-to/gpt-image-2-6](how-to/gpt-image-2-6/README.md) |
+| FLUX 3.1 Image: Edit one thing in a photo and keep every other pixel, put up to 10 reference images into one scene, or lay out a poster box by box with Black Forest Labs' FLUX 3.1 Image, at 2-3 credits an image on varg. | `flux-3-1-image` | `varg-ai`, `varg-character-design`, `product-photo-to-video` | [how-to/use-flux-3-1-image](how-to/use-flux-3-1-image/README.md) |
 | Fable 5.2 videos: Turn one prompt into a video made of code: a Blender film written in Python, a trailer of a game the model built, a 3D explainer or a Fable vs Opus split screen. | `blender-code-film` | `code-game-trailer`, `code-3d-explainer`, `model-split-screen`, `code-to-video-previz`, `video-sound`, `code-path-traced-film` | [how-to/make-videos-with-claude-fable-5-2](how-to/make-videos-with-claude-fable-5-2/README.md) |
 | Game sprite sheets: Turn a character still into a 16-frame run, walk, idle or attack cycle, sliced into a GIF, an atlas PNG and a JSON atlas for Phaser. | `gpt-image-sprite-sheet` | `varg-character-design`, `gpt-image-2-6`, `gpt-image-gif` | [how-to/make-game-sprite-sheets-with-ai](how-to/make-game-sprite-sheets-with-ai/README.md) |
 | FFmpeg vertical video: Turn any footage into a 1080x1920 MP4 for Reels, TikTok and Shorts with copyable FFmpeg commands tested on real media, free and local. | `short-form-ffmpeg-cookbook` | `ecommerce-video-edit`, `footage-effects`, `varg-video-edit-library` | [how-to/ffmpeg-vertical-video](how-to/ffmpeg-vertical-video/README.md) |
