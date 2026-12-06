@@ -10,7 +10,7 @@ Generate AI videos, images, voiceovers and music with one varg API key. Text- an
 ```bash
 npx skills add vargHQ/skills --skill varg-ai                # Claude Code, Codex, Cursor, Grok, Gemini CLI, OpenCode…
 gh skill install vargHQ/skills varg-ai --agent github-copilot --scope user
-# or all 83 skills as a Claude Code plugin:
+# or all 84 skills as a Claude Code plugin:
 claude plugin marketplace add vargHQ/skills
 claude plugin install varg@varg
 ```
@@ -36,6 +36,7 @@ claude plugin install varg@varg
 - [Image to video AI: how to turn a photo into a video with Seedance or Kling](../how-to/image-to-video-ai/README.md)
 - [How to make a faceless YouTube video with AI and Claude Code](../how-to/make-a-faceless-youtube-video/README.md)
 - [How to add an AI voiceover that doesn't sound fake (plus music and SFX)](../how-to/add-ai-voiceover-to-video/README.md)
+- [How to use FLUX 3.1 Image: edits, 10 references and prompts](../how-to/use-flux-3-1-image/README.md)
 - [Claude Code video skills: find the right one, or publish your own](../how-to/claude-code-video-skills/README.md)
 
 ## Works well with
@@ -53,4 +54,4 @@ claude plugin install varg@varg
 </tr>
 </table>
 
-More: [all 83 skills](../README.md#all-83-skills) · [this skill on varg how to](https://varg.ai/how-to/skills/varg-ai) · [varg.ai](https://varg.ai)
+More: [all 84 skills](../README.md#all-84-skills) · [this skill on varg how to](https://varg.ai/how-to/skills/varg-ai) · [varg.ai](https://varg.ai)

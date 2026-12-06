@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "varg AI video skills",
-  "description": "83 open-source Agent Skills for AI video, image, voice and music: UGC ads, product videos, music videos, consistent characters, captions, motion graphics and FFmpeg edits, generated on the varg API or rendered locally.",
+  "description": "84 open-source Agent Skills for AI video, image, voice and music: UGC ads, product videos, music videos, consistent characters, captions, motion graphics and FFmpeg edits, generated on the varg API or rendered locally.",
   "folders": [
     "ad-creative-testing",
     "ai-ad-compliance-check",
@@ -20,6 +20,7 @@
     "edit-footage-with-code",
     "find-movie-clips",
     "find-references",
+    "flux-3-1-image",
     "footage-effects",
     "gpt-image-2-6",
     "gpt-image-gif",

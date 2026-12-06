@@ -2129,6 +2129,107 @@
   ]
  },
  {
+  "slug": "use-flux-3-1-image",
+  "h1": "How to use FLUX 3.1 Image: edits, 10 references and prompts",
+  "short_title": "FLUX 3.1 Image",
+  "one_liner": "Edit one thing in a photo and keep every other pixel, put up to 10 reference images into one scene, or lay out a poster box by box with Black Forest Labs' FLUX 3.1 Image, at 2-3 credits an image on varg.",
+  "answer": "**Short answer:** install [`flux-3-1-image`](../../flux-3-1-image/README.md) and ask your agent for the edit or the picture in your own words. FLUX 3.1 Image (Black Forest Labs, out 2026-12-03) costs $0.03 an image at 1K in Quality and $0.02 in Fast on varg, and took 5.6-12.6 s from request to file in our runs, not the 3 s of the launch post. Its edits kept every pixel outside the edited object: 18% of the picture changed when we recoloured a sofa, against 98-99% on Nano Banana 2.1 and GPT Image 2.6. The skill holds the exact calls (2K and 4K go in `provider_options.fal.resolution`, bounding boxes in fal's shape) and the launch-week prompts from X, each credited.",
+  "queries": [
+   "flux 3.1",
+   "flux 3.1 image",
+   "flux 3.1 prompts",
+   "flux 3.1 api",
+   "flux 3.1 vs nano banana",
+   "flux 3.1 fast vs quality",
+   "flux image editing",
+   "flux image editor",
+   "edit photo without changing the rest ai",
+   "multi reference image generation",
+   "black forest labs flux 3.1",
+   "flux 3.1 pricing"
+  ],
+  "demand": [
+   {
+    "signal": "Google autocomplete (2026-12-06)",
+    "detail": "'flux 3.1' already completes to 'flux 3.1 image' three days after launch; 'flux image' completes to 'flux image editing' and 'flux image editor'; 'multi reference image' to 'multi reference image generation' and 'editing'; 'nano banana alternative' has 10 completions",
+    "value": "#1 completion"
+   },
+   {
+    "signal": "X posts about FLUX 3.1 Image (2026-12-03 to 12-06)",
+    "detail": "85 posts with traction, about 420k views and 1.8k bookmarks; the launch post 167k views and 1,227 bookmarks; side-by-side model comparisons were the most-saved creator format (79 bookmarks)",
+    "value": "420k views"
+   },
+   {
+    "signal": "Artificial Analysis (2026-12-03)",
+    "detail": "#7 in text to image and #8 in image editing, the highest outside OpenAI and Microsoft AI, at $30 per 1,000 images (Quality) and $15 (Fast)",
+    "value": "#7 / #8"
+   }
+  ],
+  "skills": [
+   {
+    "name": "flux-3-1-image",
+    "role": "the model guide: Quality vs Fast, sizes and 2K/4K, edits that keep every other pixel (measured), up to 10 references, bounding boxes, launch-week prompts from X"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for FLUX 3.1 and every other image, video, voice and music model, and the cloud render"
+   },
+   {
+    "name": "varg-character-design",
+    "role": "a character sheet to feed FLUX 3.1 as a reference so the same person appears in every picture"
+   },
+   {
+    "name": "product-photo-to-video",
+    "role": "turn the FLUX 3.1 product shot into a short video"
+   }
+  ],
+  "start_with": "flux-3-1-image",
+  "example_prompts": [
+   "Change only the sofa in ./room.jpg to deep emerald velvet with FLUX 3.1 and keep everything else exactly the same.",
+   "Put the cat, dog and rabbit from ./pets/ into one holiday card with FLUX 3.1, text: \"Happy Holidays from all of us\".",
+   "Make a landing page mockup for my coffee brand with FLUX 3.1 Image, 16:9.",
+   "Run the same poster prompt on FLUX 3.1, Nano Banana 2.1 and GPT Image 2.6 and put them side by side with prices."
+  ],
+  "faq": [
+   {
+    "q": "How much does FLUX 3.1 Image cost?",
+    "a": "On varg, $0.03 an image at 1K, $0.06 at 2K and $0.28 at 4K in Quality; $0.02, $0.04 and $0.11 in Fast. That is what fal bills, with no markup (measured 2026-12-05). Reference images do not change the price."
+   },
+   {
+    "q": "Is FLUX 3.1 really 3 seconds?",
+    "a": "That is BFL's time on their side. On varg a 1K image took 5.6-7.7 s from request to file and an edit 9.6-12.6 s, because the job is queued and the file copied to your library. Independent testers on X measured 5-10 s at 1K and about 20 s at 2K, still 2-4 times faster than Nano Banana 2.1."
+   },
+   {
+    "q": "Does FLUX 3.1 change the rest of the photo when I edit one thing?",
+    "a": "In our runs, no: recolouring a sofa changed 18% of the pixels, all inside the sofa, and adding a cat 3%. The same sofa edit changed 98-99% of the pixels on Nano Banana 2.1 and GPT Image 2.6. Changes of light or season rewrite the whole picture, as they should."
+   },
+   {
+    "q": "How many reference images can FLUX 3.1 use?",
+    "a": "Up to 10, 20 MB each. Pass them in order and call them image 1, image 2 and so on in the prompt; say what each one supplies and repeat the details that must match."
+   },
+   {
+    "q": "How do I get 2K or 4K from FLUX 3.1 on varg?",
+    "a": "Put it in provider_options.fal.resolution (\"2k\" or \"4k\"). A top-level resolution field is dropped by the image tool today, so the picture comes back at 1K."
+   },
+   {
+    "q": "Can I use painted masks or web grounding?",
+    "a": "Not on varg: FLUX 3.1 runs there through fal, which does not expose them. Bounding boxes work, in fal's shape (label, box, description)."
+   }
+  ],
+  "alternatives": [
+   "Nano Banana 2.1",
+   "GPT Image 2.6",
+   "BFL Playground"
+  ],
+  "needs_key": true,
+  "related": [
+   "gpt-image-2-6",
+   "consistent-character-ai-video",
+   "product-photo-to-video",
+   "image-to-video-ai"
+  ]
+ },
+ {
   "slug": "make-videos-with-claude-fable-5-2",
   "h1": "How to make videos with Claude Fable 5.2: Blender films, game trailers, 3D explainers and Fable vs Opus",
   "short_title": "Fable 5.2 videos",

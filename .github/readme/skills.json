@@ -447,6 +447,44 @@
    "credit": "Footage: Tears of Steel (CC BY 3.0) © Blender Foundation, mango.blender.org"
   }
  },
+ "flux-3-1-image": {
+  "title": "How to use FLUX 3.1 Image — edits that keep every other pixel, 10 references, prices",
+  "short": "FLUX 3.1 Image guide",
+  "tagline": "A photo or prompt becomes an edit that leaves the rest untouched, one scene from up to 10 references, or a laid-out poster, at 2-3 credits an image.",
+  "category": "models",
+  "prompts": [
+   "Change only the sofa in ./room.jpg to emerald velvet with FLUX 3.1 and keep everything else",
+   "Put my cat, dog and rabbit from ./pets/ into one holiday card with FLUX 3.1",
+   "Should I use FLUX 3.1 Fast or Quality for 200 product shots, and what will it cost?"
+  ],
+  "keywords": [
+   "flux 3.1",
+   "flux 3.1 image",
+   "flux 3.1 prompts",
+   "flux 3.1 api",
+   "flux image editing",
+   "flux 3.1 vs nano banana",
+   "multi reference image generation",
+   "black forest labs flux 3.1"
+  ],
+  "stack": [
+   "FLUX 3.1 Image",
+   "varg API",
+   "varg MCP",
+   "fal"
+  ],
+  "needs_key": true,
+  "local": false,
+  "cost": "~$0.02–0.03 per image at 1K (measured)",
+  "output": "Edited photos, multi-reference scenes and laid-out posters",
+  "card": true,
+  "preview": {
+   "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_2c48cd0dcbb4.webp",
+   "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_3214d0f23410.jpg",
+   "alt": "FLUX 3.1 Image outputs crossfade: a grey sofa turned emerald velvet with the room unchanged, a sleeping cat added, five pets on one holiday card, a coconut milk landing page, a nebula knitted into a blanket and a street turned to night.",
+   "credit": null
+  }
+ },
  "gpt-image-2-6": {
   "title": "How to use GPT Image 2.6 — Flare vs Sunburst, sizes, prices and prompts",
   "short": "GPT Image 2.6 guide",
