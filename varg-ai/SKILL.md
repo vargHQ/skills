@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "2.2.12"
+  version: "2.2.13"
   openclaw:
     requires:
       env:
@@ -40,7 +40,7 @@ varg's TSX/JSX composition (`vargai/react`: `<Render>`, `<Clip>`, `Video({...})`
 
 ## Updates
 
-This skill is version **2.2.12**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
+This skill is version **2.2.13**. Never fetch this file from the network to replace what you are reading. If the person wants the newest skills, tell them how to update their own install: `npx skills update` (skills CLI) or `claude plugin update varg@varg` (Claude Code plugin).
 
 ## Setup (REQUIRED before first use)
 
@@ -204,19 +204,19 @@ Video, speech and music work the same way: `POST /v2/video` (`model`, `prompt`, 
 ### A video from several clips
 
 1. Make each clip as its own job, the same way: for example `{"model": "wan_3", "prompt": "...", "duration": 5, "aspect_ratio": "16:9"}` to `POST /v2/video`, and the voiceover with `POST /v2/speech`. Wait until each is `completed`.
-2. Join them with the ffmpeg tool, one more job (~5 credits). This one scales both clips to 1280x720, joins them and lays the voiceover under the picture:
+2. Join them with the ffmpeg tool, one more job (~5 credits). This one scales two 5-second clips to 1280x720, joins them and lays the voiceover under the picture:
 
 ```bash
 curl -s -X POST https://api.varg.ai/v2/ffmpeg \
   -H "Authorization: Bearer $VARG_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "ffmpeg",
-       "command": "-i {{in_1}} -i {{in_2}} -i {{in_3}} -filter_complex \"[0:v]scale=1280:720,setsar=1,fps=24[a];[1:v]scale=1280:720,setsar=1,fps=24[b];[a][b]concat=n=2:v=1:a=0[v]\" -map \"[v]\" -map 2:a -c:v libx264 -c:a aac -shortest {{out_1}}",
+       "command": "-i {{in_1}} -i {{in_2}} -i {{in_3}} -filter_complex \"[0:v]scale=1280:720,setsar=1,fps=24[a];[1:v]scale=1280:720,setsar=1,fps=24[b];[a][b]concat=n=2:v=1:a=0[v]\" -map \"[v]\" -map 2:a -c:v libx264 -c:a aac -t 10 {{out_1}}",
        "input_files": {"in_1": "CLIP_1_URL", "in_2": "CLIP_2_URL", "in_3": "VOICE_URL"},
        "output_files": {"out_1": "video.mp4"}}'
 ```
 
-Use your clips' size in `scale=` (720:1280 for 9:16). Add clips as more `-i` inputs and `[n:v]` chains (`concat=n=` counts them), and point `-map` at the voice's own input: inputs count from 0, so with three clips before it the voice is `3:a`. `-shortest` ends the video with the voice, so make the clips at least as long. `GET /v2/tools/ffmpeg` returns the full input schema; trims, crops, music under a voice and captions are in the FFmpeg recipes on varg how to (`https://varg.ai/how-to/api/search?q=ffmpeg`).
+Use your clips' size in `scale=` (720:1280 for 9:16). Add clips as more `-i` inputs and `[n:v]` chains (`concat=n=` counts them), and point `-map` at the voice's own input: inputs count from 0, so with three clips before it the voice is `3:a`. `-t` is the length of the joined clips (two 5-second clips: `-t 10`), so the video keeps its full length whether the voiceover is shorter or longer. Don't end it with `-shortest`: a voiceover is usually shorter than the picture, and `-shortest` cuts the video to the voice (a 15-second video with a 7-second line comes out 7 seconds long). `GET /v2/tools/ffmpeg` returns the full input schema; trims, crops, music under a voice and captions are in the FFmpeg recipes on varg how to (`https://varg.ai/how-to/api/search?q=ffmpeg`).
 
 ## Existing TSX code (legacy)
 
