@@ -57,7 +57,7 @@ On varg, $0.05, $0.10 or $0.20 a second at 480p, 720p or 1080p; HappyWan Prime $
 
 ### How long does HappyWan take?
 
-Minutes, not seconds, in launch week: 10 seconds at 720p took 390 s on standard and 119 s on Prime from request to file on varg; a 45-second Prime clip took 10-12 minutes.
+Minutes, not seconds, in launch week: 10 seconds at 720p took 390 s on standard and 119 s on Prime from request to file on varg; a 45-second Prime clip took 10-12 minutes, and one standard 45-second clip ran past 30 minutes.
 
 ### Is HappyWan better than Seedance 2.5?
 
@@ -65,7 +65,7 @@ It is cheaper ($1.00-1.40 against $2.33 for the same 10 seconds) and makes 45 se
 
 ### Does HappyWan duplicate frames?
 
-The most repeated complaint on X. In our runs the text-to-video clips had no duplicate frames, but a 45-second reference-to-video clip repeated about 6 frames every second (24.6%). Check a long reference clip before you use it, or re-time it.
+The most repeated complaint on X. In our runs text-to-video, image-to-video and edits had no duplicate frames, but two of our three reference-to-video clips repeated about 6 frames every second (24.6% and 24.9%). Check reference clips before you use them, or re-time them.
 
 ### What can't HappyWan do on varg yet?
 

@@ -22,7 +22,7 @@ claude plugin install varg@varg
 | Typical cost | $0.05-0.20 a second on standard, $0.068-0.28 on Prime (measured) |
 | Uses | HappyWan, HappyWan Prime, varg API, varg MCP, fal |
 | Works in | Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and other Agent Skills tools |
-| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.0) |
+| Agent instructions | [SKILL.md](./SKILL.md) (v1.0.1) |
 
 ## Ask your agent
 
