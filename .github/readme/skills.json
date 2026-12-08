@@ -447,6 +447,45 @@
    "credit": "Footage: Tears of Steel (CC BY 3.0) © Blender Foundation, mango.blender.org"
   }
  },
+ "happy-wan": {
+  "title": "How to use HappyWan — 45-second AI video with sound in one take, references, prices",
+  "short": "HappyWan guide",
+  "tagline": "A prompt, a few reference images or a video becomes up to 45 seconds of video with dialogue and sound in one generation, from 5 credits a second.",
+  "category": "models",
+  "prompts": [
+   "Make a 45-second one-take video with HappyWan from this beat sheet",
+   "Put the woman, the thermos and the street from ./refs/ into one 8-second HappyWan scene where she says a line",
+   "HappyWan or HappyWan Prime for ten 10-second clips, and what will it cost?"
+  ],
+  "keywords": [
+   "happywan",
+   "happy wan",
+   "happywan prime",
+   "happywan api",
+   "happywan prompts",
+   "45 second ai video",
+   "alibaba video model",
+   "happywan vs seedance"
+  ],
+  "stack": [
+   "HappyWan",
+   "HappyWan Prime",
+   "varg API",
+   "varg MCP",
+   "fal"
+  ],
+  "needs_key": true,
+  "local": false,
+  "cost": "$0.05-0.20 a second on standard, $0.068-0.28 on Prime (measured)",
+  "output": "Video clips up to 45 s with dialogue, music and effects",
+  "card": true,
+  "preview": {
+   "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_246918ee3f55.webp",
+   "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_f3d89d1f7dbf.jpg",
+   "alt": "HappyWan outputs from the varg launch film: a red mech and a kaiju squaring off in San Francisco, a lake standing upright on an alpine meadow with a boy diving in after a trout, a dinner scene where a man refuses to pay the bill, a woman pouring tea at a ramen stall from three references, and the same woman turned into claymation.",
+   "credit": null
+  }
+ },
  "flux-3-1-image": {
   "title": "How to use FLUX 3.1 Image — edits that keep every other pixel, 10 references, prices",
   "short": "FLUX 3.1 Image guide",

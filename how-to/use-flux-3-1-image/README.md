@@ -82,7 +82,7 @@ Not on varg: FLUX 3.1 runs there through fal, which does not expose them. Boundi
 - [How to keep a consistent character in AI video (same face in every shot)](../consistent-character-ai-video/README.md) — Turn actor photos or a generated character into multi-scene video where the face, outfit and location stay the same in every shot.
 - [Product photo to video with AI: product ads that keep your real label](../product-photo-to-video/README.md) — Turn 1-3 product photos into a TikTok, Reels or listing video (unboxing, ASMR, 360 loop, in-hand demo) with the label locked.
 - [Image to video AI: how to turn a photo into a video with Seedance or Kling](../image-to-video-ai/README.md) — Turn any photo into a moving clip on Seedance 2.5, Kling 4, Veo 3.1 or Wan 3 with one varg key, or into a looping GIF.
-- [All 32 guides](../README.md) · [all 84 skills](../../README.md#all-84-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
+- [All 33 guides](../README.md) · [all 85 skills](../../README.md#all-85-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
 
 <sub>Often compared with: Nano Banana 2.1, GPT Image 2.6, BFL Playground.</sub><br>
 <sub>People also search: flux 3.1 · flux 3.1 image · flux 3.1 prompts · flux 3.1 api · flux 3.1 vs nano banana · flux 3.1 fast vs quality · flux image editing · flux image editor · edit photo without changing the rest ai · multi reference image generation · black forest labs flux 3.1 · flux 3.1 pricing</sub>

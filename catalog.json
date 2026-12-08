@@ -103,7 +103,7 @@
     },
     {
       "id": "models",
-      "title": "Model guides: Kling 4, Seedance, GPT Image 2.6, FLUX 3.1",
+      "title": "Model guides: HappyWan, Kling 4, Seedance, GPT Image 2.6, FLUX 3.1",
       "skills": [
         "flux-3-1-image",
         "gpt-image-2-6",
@@ -111,6 +111,7 @@
         "gpt-image-markup-edit",
         "gpt-image-sprite-sheet",
         "gpt-image-sticker-pack",
+        "happy-wan",
         "kling-4-action-montage",
         "kling-4-keyframe-film",
         "kling-4-prompting",
@@ -1125,6 +1126,47 @@
         "alt": "Three animated fox stickers from one pack play side by side: LOL, THANKS! and a startled reaction."
       },
       "description": "Turn a photo or a character into an animated sticker pack with GPT Image 2.6 on varg: one approved chibi or mascot still, 6-8 emotions with one short word each, one looping GIF per emotion, then exported and checked against each messenger's animated-sticker spec (Telegram video stickers, WhatsApp animated WebP, LINE APNG, WeChat GIF, Discord, Slack) by scripts/export.sh. The specs were checked on the official docs on 2026-11-05 and are cited with links. Use when someone asks for a sticker pack, animated stickers, emoji or 表情包 from their photo, pet or mascot, LINE stamps, WeChat stickers, Telegram or WhatsApp stickers, or wants to sell or share a sticker set. Not for one GIF without a pack (gpt-image-gif), game sprites (gpt-image-sprite-sheet) or static images (gpt-image-2-6)."
+    },
+    {
+      "name": "happy-wan",
+      "title": "How to use HappyWan — 45-second AI video with sound in one take, references, prices",
+      "tagline": "A prompt, a few reference images or a video becomes up to 45 seconds of video with dialogue and sound in one generation, from 5 credits a second.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.05-0.20 a second on standard, $0.068-0.28 on Prime (measured)",
+      "output": "Video clips up to 45 s with dialogue, music and effects",
+      "stack": [
+        "HappyWan",
+        "HappyWan Prime",
+        "varg API",
+        "varg MCP",
+        "fal"
+      ],
+      "keywords": [
+        "happywan",
+        "happy wan",
+        "happywan prime",
+        "happywan api",
+        "happywan prompts",
+        "45 second ai video",
+        "alibaba video model",
+        "happywan vs seedance"
+      ],
+      "use_cases": [
+        "use-happywan"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/happy-wan/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/happy-wan/README.md",
+      "how_to": "https://varg.ai/how-to/skills/happy-wan",
+      "install": "npx skills add vargHQ/skills --skill happy-wan",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_246918ee3f55.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_f3d89d1f7dbf.jpg",
+        "alt": "HappyWan outputs from the varg launch film: a red mech and a kaiju squaring off in San Francisco, a lake standing upright on an alpine meadow with a boy diving in after a trout, a dinner scene where a man refuses to pay the bill, a woman pouring tea at a ramen stall from three references, and the same woman turned into claymation."
+      },
+      "description": "Guide to Alibaba's HappyWan video model on varg (happy_wan and happy_wan_prime): 45-second videos with sound in one generation, standard or Prime, which mode runs for which attachments (text, a first and last frame, up to 50 reference images and 10 audio clips, a video to edit), how to write the long timecoded prompts and reference bindings that worked on X in launch week, measured prices and times next to Seedance 2.5 and Kling 4, the exact varg MCP and REST calls, and the limits (no extend or reference videos on varg yet). Use when someone asks for HappyWan, Happy Wan, Black Falcon, Wan 4, Alibaba's new video model, a 45-second AI video in one take, a cheaper Seedance alternative, a video from many reference images, or how to prompt, price or edit with HappyWan. Not for Wan 3.0 (wan_3) or Happy Horse (happy_horse)."
     },
     {
       "name": "how-to-make-ai-video",
@@ -2178,7 +2220,7 @@
       "title": "AI video, image, voice and music API — Seedance 2.5, Kling 4, Veo 3.1",
       "tagline": "A prompt or photo becomes a video, image, voiceover, song or lip-synced clip through one varg API key.",
       "category": "start",
-      "version": "2.2.13",
+      "version": "2.2.14",
       "needs_key": true,
       "local": false,
       "cost": "~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5",
@@ -2208,6 +2250,7 @@
         "image-to-video-ai",
         "make-a-faceless-youtube-video",
         "add-ai-voiceover-to-video",
+        "use-happywan",
         "use-flux-3-1-image",
         "claude-code-video-skills"
       ],
@@ -2482,6 +2525,7 @@
         "make-an-ai-talking-avatar-video",
         "make-an-ai-influencer",
         "consistent-character-ai-video",
+        "use-happywan",
         "use-flux-3-1-image",
         "make-game-sprite-sheets-with-ai",
         "ai-virtual-try-on-video",
@@ -3478,6 +3522,7 @@
         "make-a-faceless-youtube-video",
         "make-an-ai-movie",
         "add-ai-voiceover-to-video",
+        "use-happywan",
         "make-stickman-videos-with-ai"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/video-script/SKILL.md",
@@ -4145,6 +4190,34 @@
       ],
       "page": "https://github.com/vargHQ/skills/blob/main/how-to/gpt-image-2-6/README.md",
       "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/gpt-image-2-6/README.md"
+    },
+    {
+      "slug": "use-happywan",
+      "title": "How to use HappyWan: 45-second AI video, references and prompts",
+      "one_liner": "Make up to 45 seconds of video with dialogue and sound in one generation, one consistent cast from up to 50 reference images, or edit a video you have, with Alibaba's HappyWan, from 5 credits a second on varg.",
+      "start_with": "happy-wan",
+      "skills": [
+        "happy-wan",
+        "varg-ai",
+        "varg-character-design",
+        "video-script"
+      ],
+      "queries": [
+        "happywan",
+        "happy wan",
+        "happywan prime",
+        "happywan api",
+        "happywan prompts",
+        "happywan vs seedance 2.5",
+        "happywan pricing",
+        "45 second ai video",
+        "longest ai video generator",
+        "alibaba ai video model",
+        "black falcon video model",
+        "wan 4"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-happywan/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-happywan/README.md"
     },
     {
       "slug": "use-flux-3-1-image",

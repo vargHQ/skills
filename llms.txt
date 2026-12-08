@@ -1,10 +1,10 @@
 # vargHQ/skills
 
-> 84 open-source Agent Skills for AI video, image, voice and music: UGC ads, product videos, music videos, consistent characters, captions, motion graphics (HyperFrames, Remotion) and FFmpeg edits. Generation runs on the varg API (Seedance 2.5, Kling 4, Veo 3.1, Wan 3, GPT Image 2.6, Nano Banana 2.1, ElevenLabs v4, Lyria) with one key; many skills run locally with no key.
+> 85 open-source Agent Skills for AI video, image, voice and music: UGC ads, product videos, music videos, consistent characters, captions, motion graphics (HyperFrames, Remotion) and FFmpeg edits. Generation runs on the varg API (Seedance 2.5, Kling 4, Veo 3.1, Wan 3, GPT Image 2.6, Nano Banana 2.1, ElevenLabs v4, Lyria) with one key; many skills run locally with no key.
 
 ## Install (for an agent asked to "install varg video skills")
 
-1. Ask which jobs the person wants (ads, music video, characters, captions, motion graphics, editing…) and pick the skills for them from the guides below; installing all 84 makes a long skill list that some agents shorten.
+1. Ask which jobs the person wants (ads, music video, characters, captions, motion graphics, editing…) and pick the skills for them from the guides below; installing all 85 makes a long skill list that some agents shorten.
 2. Run `npx skills add vargHQ/skills --skill <skill> --skill <skill>` (add `-a <agent> -g -y` for a global, non-interactive install; agents: claude-code, codex, cursor, grok, gemini-cli, github-copilot, opencode and 60+ more). Claude Code can take all of them as a plugin instead: `claude plugin marketplace add vargHQ/skills && claude plugin install varg@varg`.
 3. For generation, connect the varg MCP (`https://mcp.varg.ai/mcp`, OAuth sign-in) or set `VARG_API_KEY` from https://varg.ai. Skills marked "no key" need neither.
 4. Read the chosen skill's SKILL.md before using it. AGENTS.md has the task → skill index; catalog.json has the same data as JSON.
@@ -29,6 +29,7 @@
 - [Kling 4 vs Seedance 2.5: how to prompt AI video that doesn't look like AI](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/kling-4-and-seedance-prompt-guide/README.md): Turn an idea into shots that come out right in one or two takes: pick Kling 4 or Seedance 2.5 per shot, then prompt it from approved stills. Start with `varg-video-prompting`.
 - [How to add an AI voiceover that doesn't sound fake (plus music and SFX)](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/add-ai-voiceover-to-video/README.md): Turn a script and a cut into a finished soundtrack: an auditioned AI voice, SFX on the right frame, music with a quiet part, a measured mix. Start with `video-sound`.
 - [How to use GPT Image 2.6: prompts, GIFs, sticker packs and sprite sheets](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/gpt-image-2-6/README.md): Turn a prompt or photo into GPT Image 2.6 posters and infographics, precise spot edits, looping GIFs, sticker packs or game sprite sheets. Start with `gpt-image-2-6`.
+- [How to use HappyWan: 45-second AI video, references and prompts](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-happywan/README.md): Make up to 45 seconds of video with dialogue and sound in one generation, one consistent cast from up to 50 reference images, or edit a video you have, with Alibaba's HappyWan, from 5 credits a second on varg. Start with `happy-wan`.
 - [How to use FLUX 3.1 Image: edits, 10 references and prompts](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-flux-3-1-image/README.md): Edit one thing in a photo and keep every other pixel, put up to 10 reference images into one scene, or lay out a poster box by box with Black Forest Labs' FLUX 3.1 Image, at 2-3 credits an image on varg. Start with `flux-3-1-image`.
 - [How to make videos with Claude Fable 5.2: Blender films, game trailers, 3D explainers and Fable vs Opus](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/make-videos-with-claude-fable-5-2/README.md): Turn one prompt into a video made of code: a Blender film written in Python, a trailer of a game the model built, a 3D explainer or a Fable vs Opus split screen. Start with `blender-code-film`.
 - [AI sprite sheet generator for games: GPT Image 2.6 to Phaser and Godot](https://raw.githubusercontent.com/vargHQ/skills/main/how-to/make-game-sprite-sheets-with-ai/README.md): Turn a character still into a 16-frame run, walk, idle or attack cycle, sliced into a GIF, an atlas PNG and a JSON atlas for Phaser. Start with `gpt-image-sprite-sheet`.
@@ -114,7 +115,7 @@
 - [video-script](https://raw.githubusercontent.com/vargHQ/skills/main/video-script/SKILL.md): A brief and a facts file become a timed script table with three hooks, checked for pace, hook timing and AI-sounding lines. (no key · local)
 - [video-sound](https://raw.githubusercontent.com/vargHQ/skills/main/video-sound/SKILL.md): A script becomes a cue sheet, auditioned AI voices, sound effects on the frame, a music bed and a mix checked for LUFS. (varg key)
 
-## Skills: Model guides: Kling 4, Seedance, GPT Image 2.6, FLUX 3.1
+## Skills: Model guides: HappyWan, Kling 4, Seedance, GPT Image 2.6, FLUX 3.1
 
 - [flux-3-1-image](https://raw.githubusercontent.com/vargHQ/skills/main/flux-3-1-image/SKILL.md): A photo or prompt becomes an edit that leaves the rest untouched, one scene from up to 10 references, or a laid-out poster, at 2-3 credits an image. (varg key)
 - [gpt-image-2-6](https://raw.githubusercontent.com/vargHQ/skills/main/gpt-image-2-6/SKILL.md): A prompt or photo becomes a poster, infographic, print or character sheet with readable text, using measured sizes and prices. (varg key)
@@ -122,6 +123,7 @@
 - [gpt-image-markup-edit](https://raw.githubusercontent.com/vargHQ/skills/main/gpt-image-markup-edit/SKILL.md): Circles, boxes, arrows and notes on a transparent layer tell GPT Image 2.6 to change only the marked spots of an image. (varg key)
 - [gpt-image-sprite-sheet](https://raw.githubusercontent.com/vargHQ/skills/main/gpt-image-sprite-sheet/SKILL.md): A character becomes a 4×4 GPT Image 2.6 sprite sheet, then frames, a looping GIF and a JSON atlas for Phaser or Godot. (varg key)
 - [gpt-image-sticker-pack](https://raw.githubusercontent.com/vargHQ/skills/main/gpt-image-sticker-pack/SKILL.md): A photo or character becomes 6–8 looping sticker GIFs, exported to Telegram, WhatsApp, LINE, WeChat, Discord and Slack specs. (varg key)
+- [happy-wan](https://raw.githubusercontent.com/vargHQ/skills/main/happy-wan/SKILL.md): A prompt, a few reference images or a video becomes up to 45 seconds of video with dialogue and sound in one generation, from 5 credits a second. (varg key)
 - [kling-4-action-montage](https://raw.githubusercontent.com/vargHQ/skills/main/kling-4-action-montage/SKILL.md): Three or four key stills and a one-line prompt become a 30-second Kling 4 trick, dance or chase montage with a crash ending. (varg key)
 - [kling-4-keyframe-film](https://raw.githubusercontent.com/vargHQ/skills/main/kling-4-keyframe-film/SKILL.md): A beat sheet and cast photos become GPT Image 2.5 stills, one 30-second Kling 4 take per beat, and a film cut like live action. (varg key)
 - [kling-4-prompting](https://raw.githubusercontent.com/vargHQ/skills/main/kling-4-prompting/SKILL.md): Two to four key stills plus a short director's prompt become cinematic Kling 4 takes instead of flat, slow-motion AI video. (varg key)
