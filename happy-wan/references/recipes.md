@@ -4,6 +4,8 @@ The most-saved HappyWan posts on X between 2026-12-04 and 12-08, each with the p
 and credited to its author, and what happened when we ran it on varg's production API. Metrics are
 a snapshot from 2026-12-08. Our runs: varg team library, 2026-12-07/08; prices are what varg charged.
 
+The same prompts as a list with JSON and a website: [vargHQ/awesome-happywan-prompts](https://github.com/vargHQ/awesome-happywan-prompts). Six video models on one prompt: [Best AI video generators in 2026](https://varg.ai/how-to/best-ai-video-generators).
+
 ## 1. A 45-second action set piece from one sentence
 
 [@adilinthewild](https://x.com/adilinthewild/status/2129363479937405438): 387,576 views, 1,280
