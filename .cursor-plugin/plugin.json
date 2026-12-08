@@ -2,8 +2,8 @@
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "varg",
   "displayName": "varg AI video skills",
-  "description": "84 AI video skills: UGC ads, product videos, music videos, consistent characters, captions, motion graphics and FFmpeg edits, plus the varg MCP for Seedance, Kling, Veo, GPT Image and ElevenLabs on one key.",
-  "version": "2.19.0",
+  "description": "85 AI video skills: UGC ads, product videos, music videos, consistent characters, captions, motion graphics and FFmpeg edits, plus the varg MCP for Seedance, Kling, Veo, GPT Image and ElevenLabs on one key.",
+  "version": "2.20.0",
   "author": {
     "name": "varg",
     "url": "https://varg.ai"
@@ -48,6 +48,7 @@
     "./gpt-image-markup-edit",
     "./gpt-image-sprite-sheet",
     "./gpt-image-sticker-pack",
+    "./happy-wan",
     "./how-to-make-ai-video",
     "./kinetic-type-art",
     "./kling-4-action-montage",

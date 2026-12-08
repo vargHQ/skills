@@ -2129,6 +2129,93 @@
   ]
  },
  {
+  "slug": "use-happywan",
+  "h1": "How to use HappyWan: 45-second AI video, references and prompts",
+  "short_title": "HappyWan",
+  "one_liner": "Make up to 45 seconds of video with dialogue and sound in one generation, one consistent cast from up to 50 reference images, or edit a video you have, with Alibaba's HappyWan, from 5 credits a second on varg.",
+  "answer": "**Short answer:** install [`happy-wan`](../../happy-wan/README.md) and ask your agent for the scene in your own words. HappyWan (Alibaba, out 2026-12-07) makes up to 45 seconds with sound per generation and costs $0.05, $0.10 or $0.20 a second at 480p, 720p or 1080p on varg; HappyWan Prime is $0.068, $0.14 or $0.28 and came back three times faster in our runs (119 s against 390 s for 10 seconds at 720p). The same 10-second prompt cost $2.33 on Seedance 2.5 and $1.57 on Kling 4. What you attach picks the mode: text, one or two frames, up to 50 reference images and 10 audio clips, or a video to edit. The skill holds the exact calls, the long timecoded prompts and the reference method that worked on X in launch week, each credited.",
+  "queries": [
+   "happywan",
+   "happy wan",
+   "happywan prime",
+   "happywan api",
+   "happywan prompts",
+   "happywan vs seedance 2.5",
+   "happywan pricing",
+   "45 second ai video",
+   "longest ai video generator",
+   "alibaba ai video model",
+   "black falcon video model",
+   "wan 4"
+  ],
+  "demand": [
+   {
+    "signal": "X posts about HappyWan (2026-12-04 to 12-08)",
+    "detail": "142 posts with traction, 8.3M views; the launch post 2.3M views and 684 bookmarks; the most-saved creator posts all published their prompts (1,280, 583 and 436 bookmarks)",
+    "value": "8.3M views"
+   },
+   {
+    "signal": "Launch-day platforms (2026-12-07)",
+    "detail": "fal, Higgsfield, Runway, Venice, Picsart, CapCut, Dreamina and more shipped it the same day; it topped Higgsfield's video arena as 'Black Falcon' before launch",
+    "value": "#1 arena"
+   }
+  ],
+  "skills": [
+   {
+    "name": "happy-wan",
+    "role": "the model guide: standard or Prime, which mode runs for what you attach, 45-second prompts, the reference method, edits, measured prices and times, launch-week prompts from X"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for HappyWan and every other video, image, voice and music model, and the cloud render"
+   },
+   {
+    "name": "varg-character-design",
+    "role": "a character sheet to give HappyWan as a reference so the same person appears in every shot"
+   },
+   {
+    "name": "video-script",
+    "role": "a script and a timecoded beat sheet to turn into a 45-second prompt"
+   }
+  ],
+  "start_with": "happy-wan",
+  "needs_key": true,
+  "example_prompts": [
+   "Make a 45-second one-take HappyWan video: a lighthouse keeper's last night before the light goes automatic, no dialogue, only wind, sea and the lamp's motor.",
+   "Put the woman, the thermos and the street from ./refs/ into one 8-second HappyWan Prime scene where she says \"Warm enough?\".",
+   "Turn ./clip.mp4 into stop-motion claymation with HappyWan and keep the timing.",
+   "Run the same prompt on HappyWan, HappyWan Prime and Seedance 2.5 and put them side by side with price and seconds."
+  ],
+  "faq": [
+   {
+    "q": "How much does HappyWan cost?",
+    "a": "On varg, $0.05, $0.10 or $0.20 a second at 480p, 720p or 1080p; HappyWan Prime $0.068, $0.14 or $0.28. A 10-second clip at 720p is $1.00 or $1.40, a 45-second clip at 1080p $9.00 or $12.60. That is fal's list price with no markup; fal's launch discount is not passed on. An edit is billed for the source seconds too."
+   },
+   {
+    "q": "How long does HappyWan take?",
+    "a": "Minutes, not seconds, in launch week: 10 seconds at 720p took 390 s on standard and 119 s on Prime from request to file on varg; a 45-second Prime clip took 10-12 minutes."
+   },
+   {
+    "q": "Is HappyWan better than Seedance 2.5?",
+    "a": "It is cheaper ($1.00-1.40 against $2.33 for the same 10 seconds) and makes 45 seconds at once. Testers on X split on quality: smoother motion and better physics in some tests, weaker character consistency in others. Run your own prompt on both before a big batch."
+   },
+   {
+    "q": "Does HappyWan duplicate frames?",
+    "a": "The most repeated complaint on X. In our runs the text-to-video clips had no duplicate frames, but a 45-second reference-to-video clip repeated about 6 frames every second (24.6%). Check a long reference clip before you use it, or re-time it."
+   },
+   {
+    "q": "What can't HappyWan do on varg yet?",
+    "a": "Extend a video and take reference videos: fal bills their input seconds and varg cannot price them yet. Edit takes one video."
+   }
+  ],
+  "related": [
+   "use-flux-3-1-image",
+   "kling-4-and-seedance-prompt-guide",
+   "make-an-ai-movie",
+   "consistent-character-ai-video"
+  ]
+ },
+ {
   "slug": "use-flux-3-1-image",
   "h1": "How to use FLUX 3.1 Image: edits, 10 references and prompts",
   "short_title": "FLUX 3.1 Image",

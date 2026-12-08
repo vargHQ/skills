@@ -44,7 +44,7 @@ const CATEGORIES: { id: string; title: string; short: string; blurb: string }[] 
   { id: "characters", short: "Characters", title: "Characters, avatars and dialogue", blurb: "Characters people remember, the same face in every scene, talking heads, keynotes and two-person podcasts." },
   { id: "formats", short: "Ready formats", title: "Music videos and ready formats", blurb: "Formats that already spread: music videos, birthday and holiday videos, faceless reels, selfie series." },
   { id: "preprod", short: "Pre-production", title: "Script, references, previz and QA", blurb: "The steps that stop AI slop: script, references, moodboard, character passports, sound, previz, animation and measured QA." },
-  { id: "models", short: "Model guides", title: "Model guides: Kling 4, Seedance, GPT Image 2.6, FLUX 3.1", blurb: "How to prompt each model, with measured prices and the failure fixes from paid runs." },
+  { id: "models", short: "Model guides", title: "Model guides: HappyWan, Kling 4, Seedance, GPT Image 2.6, FLUX 3.1", blurb: "How to prompt each model, with measured prices and the failure fixes from paid runs." },
   { id: "motion", short: "Motion graphics", title: "Motion graphics for HyperFrames and Remotion", blurb: "Captions, titles, kinetic type, overlays, UI mockups, transitions, maps and shaders as exact presets. Local, no key." },
   { id: "editing", short: "Editing & FFmpeg", title: "Edit footage and FFmpeg", blurb: "Cut, caption, reframe and repurpose footage you already have; download sources; find assets you may legally use." },
   { id: "meta", short: "Publishing", title: "Publish your own skill", blurb: "List a skill you built on varg how to." },
