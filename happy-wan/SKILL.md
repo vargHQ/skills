@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: vargHQ
-  version: "1.0.0"
+  version: "1.0.1"
   openclaw:
     requires:
       anyBins:
@@ -144,15 +144,19 @@ curl -s https://api.varg.ai/v2/video -H "Authorization: Bearer $VARG_API_KEY" \
 ```
 
 Price the plan first: `estimate_cost` with every clip in `items` (a 45 s 1080p clip is $9.00 on
-standard). A long clip takes 5-15 minutes in launch week; poll, do not resubmit.
+standard). A long clip takes 5-15 minutes in launch week, and one standard 45 s clip ran past 30
+minutes (varg now waits up to 60); poll, do not resubmit. Prime is the safer pick for 45 s.
 
 ## 7. Not on varg yet, and known issues
 
 - **Extend** and **reference videos** are not routed: fal bills the input video's seconds and varg
   cannot price them yet. Edit takes one video.
 - **Frame rate.** The most repeated complaint on X was choppy, duplicated frames
-  ([@PJaccetturo](https://x.com/PJaccetturo/status/2129989308711129321)). Our clips had none: 0
-  duplicate frames in 241 (ffmpeg `mpdecimate`) on standard and Prime.
+  ([@PJaccetturo](https://x.com/PJaccetturo/status/2129989308711129321)). Measured with ffmpeg
+  `mpdecimate` on our clips: text-to-video, image-to-video and edits had none (0 of 241 frames on
+  standard and Prime), but two of our three reference-to-video clips (the 45 s lake, the 10 s
+  wedding) repeated about a quarter of their frames, six every second (24.6% and 24.9%). Check
+  reference clips before you use them; re-run or interpolate to 24 fps.
 - **Violence is softened** (an elf torn in half became a rock,
   [@mann_hodge](https://x.com/mann_hodge/status/2130087817317343261)); stylised fights pass.
 - **Voices** can sound like studio dubbing; model-written dialogue can sound stiff. Write the lines

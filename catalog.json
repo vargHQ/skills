@@ -1132,7 +1132,7 @@
       "title": "How to use HappyWan — 45-second AI video with sound in one take, references, prices",
       "tagline": "A prompt, a few reference images or a video becomes up to 45 seconds of video with dialogue and sound in one generation, from 5 credits a second.",
       "category": "models",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "needs_key": true,
       "local": false,
       "cost": "$0.05-0.20 a second on standard, $0.068-0.28 on Prime (measured)",

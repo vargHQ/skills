@@ -43,8 +43,8 @@ references (a glass block), so make the references look the way you want the sce
 [file](https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_5a00e99c5db4.mp4)
 
 Check it before you use it: 266 of 1,081 frames (24.6%) repeat the frame before, about six every
-second all the way through, which plays at roughly 18 distinct frames a second. Our text-to-video
-clips had none.
+second all the way through, which plays at roughly 18 distinct frames a second. The wedding scene
+(section 4) did the same; our text-to-video clips and the short reference scene (section 5) had none.
 
 ## 3. A dialogue scene where the model writes the lines
 
@@ -77,6 +77,14 @@ bookmarks, a five-step thread on his short "Death - Show Me":
 
 His full prompts (a 15 s garden scene and a 10 s wedding scene, about 5,700 characters each) are in
 the thread's replies. They run on varg since `happy_wan` takes prompts up to 25,000 characters.
+
+Our run of the wedding scene, word for word, with four references made on FLUX 3.1 (a character
+sheet of Death, a sheet of the bride, the night garden venue, a lighting reference):
+`happy_wan_prime`, 10 s, 720p, 21:9, $1.40, 264 s. All four shots came back as written: Death at the
+dark edge of the floor, her hands pulling his, his boot landing on her satin shoe, her laugh with a
+hand on his shoulder; she stayed frame left and he frame right in every shot. 60 of 241 frames
+repeated the one before (24.9%).
+[file](https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_cd13dbada4cb.mp4)
 
 The shape, cut down:
 
