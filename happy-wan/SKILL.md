@@ -36,7 +36,7 @@ Before launch it topped Higgsfield's video arena under the codename "Black Falco
 ([@higgsfield](https://x.com/higgsfield/status/2129964158141775933)); Alibaba published no
 benchmark of its own. On varg it is `happy_wan` and `happy_wan_prime`, live since 2026-12-07.
 
-The prompts people used in launch week, with our runs of them: [references/recipes.md](references/recipes.md).
+The prompts people used in launch week, with our runs of them: [references/recipes.md](references/recipes.md). As a list with JSON: [vargHQ/awesome-happywan-prompts](https://github.com/vargHQ/awesome-happywan-prompts).
 
 ## 1. Standard or Prime
 
