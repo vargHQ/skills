@@ -18,9 +18,8 @@ All prices are in credits; 1 credit is $0.01 on every plan. Quote them to the us
 | Video (long single shot, multi-shot) | `kling_v4` | ~82 per 5s 720p, ~123 per 5s 1080p | Up to 30s, multi-shot prompts, 7 reference elements, keyframes. New, not ranked yet. |
 | Video (fast drafts) | `minimax_h3_max_turbo` | ~42 per 5s 1080p | Close to H3 Max quality for half the price. Use it to test motion before paying for hero shots. |
 | Video (cheapest with audio) | `grok_imagine_1_5_lite` / `veo_3_1_lite` | ~16 / ~26 per 5s | Previews and throwaway B-roll. |
-| Image (default, gen + edit) | `nano_banana_2_1` | ~6 (1K), ~8 (2K), ~16 (4K) | T2I #4, Edit tied #3. One model for generating and editing: pass `{ text, images }` to edit. |
+| Image (default, gen + edit) | `nano_banana_3` | ~5 (1K), ~7 (2K), ~15 (4K), ~41 (8K) | Google, Dec 2026, not ranked yet. One model for generating and editing: pass `{ text, images }` to edit. Lettering as written, transparent PNGs, up to 8K. `nano_banana_2_1` (T2I #4, Edit tied #3) was the default before it. |
 | Image (top quality) | `gpt_image_2_6` | ~3 low, ~5 medium, ~6 high | OpenAI's newest, the successor of `gpt_image_2_5` (#1 T2I and #1 Edit). Hero stills, ads, dense text; animated GIFs with `output_format: "gif"`. New, not ranked yet. |
-| Image (precise lettering, transparent PNGs, 8K) | `nano_banana_3` | ~5 (1K), ~7 (2K), ~15 (4K), ~41 (8K) | Google, Dec 2026: signs, labels and covers with the words from the prompt, true RGBA PNGs, steady multi-turn edits, up to 8K. Same price as 2.1 at 1K. New, not ranked yet. |
 | Image (fastest, precise edits) | `flux_3_1_image` | ~3 (1K), ~6 (2K), ~28 (4K) | Black Forest Labs, Dec 2026: ~3 s an image, edits that change only what you ask, up to 10 consistent references. `flux_3_1_image_fast` is half the price (~2 / 4 / 11). New, not ranked yet. |
 | Image (cheap) | `muse_image` / `grok_imagine_image` | ~1 / ~3 | Muse is #8 T2I for about 1 credit. |
 | Image (logos, SVG) | `ideogram_vector` | ~14+ | Editable SVG output. |
@@ -99,7 +98,7 @@ No independent leaderboard exists for lipsync, so these recommendations come fro
 
 **VEED Fabric workflow** (recommended for TSX):
 ```tsx
-const portrait = Image({ model: varg.imageModel("nano_banana_2_1"), prompt: "..." });
+const portrait = Image({ model: varg.imageModel("nano_banana_3"), prompt: "..." });
 const talking = Video({
   model: varg.videoModel("veed_fabric_1_0"),
   keepAudio: true,
@@ -174,12 +173,12 @@ Use with `varg.imageModel("id")`. Credits are per image.
 
 | Model ID | Credits (~) | Prompt Format | Rank / notes |
 |----------|-------------|---------------|--------------|
-| `nano_banana_2_1` | ~6 (1K), ~8 (2K), ~16 (4K) | `string` or `{ text, images }` | T2I #4, Edit tied #3. **Default.** Generation and editing in one model: with `images` it edits / keeps the subject consistent. Extreme aspect ratios. |
+| `nano_banana_3` | ~5 (1K), ~7 (2K), ~15 (4K), ~41 (8K); +1 high thinking | `string` or `{ text, images }` | **Default.** Google's newest (2026-12-08), not ranked yet. Lettering comes out as written (covers, labels, neon signs); a transparent PNG with `providerOptions: { varg: { fal: { background: "transparent" } } }`; size with `{ varg: { fal: { resolution: "2K" } } }` (1K default, 2K, 4K, 8K = 10880x6120 at 16:9); up to 10 references; `thinking_level` minimal / medium / high. 15-25 s at 2K on varg, ~35 s at 8K. Google's own Gemini API is the route `google:nano_banana_3` (1K-4K, one image a call, 5 / 6 / 13; options under `google`); the canonical name fails over to it when fal fails, and fal-only options (8K, `num_images`, search) do not carry over. |
+| `nano_banana_2_1` | ~6 (1K), ~8 (2K), ~16 (4K) | `string` or `{ text, images }` | T2I #4, Edit tied #3. The previous default. Generation and editing in one model: with `images` it edits / keeps the subject consistent. Extreme aspect ratios. |
 | `gpt_image_2_6` | ~3 low, ~5 medium, ~6 high (+1 per edit reference) | `string` or `{ text, images }` | OpenAI's newest, not ranked yet. Same strengths as 2.5 for text-heavy designs, ads and hero stills, plus `reasoning_effort` and animated GIFs (`output_format: "gif"`, 2-16 frames). Sunburst tier: pin `fal:openai/gpt-image-2.6/sunburst/text-to-image` (same price, ~50 s). |
 | `gpt_image_2_5` | ~2 low, ~11 medium, ~23 high, ~43 max | `string` or `{ text, images }` | **#1 T2I and #1 Edit.** Best for text-heavy designs, ads and hero stills. |
 | `grok_imagine_image_2` | ~6 (2K ~8) | `string` or `{ text, images }` | T2I #6. Strong text rendering. |
 | `muse_image` | ~1 | `string` or `{ text, images }` | T2I #8 (Meta). Can look things up and run code for charts, QR codes and diagrams. Best quality per credit. |
-| `nano_banana_3` | ~5 (1K), ~7 (2K), ~15 (4K), ~41 (8K); +1 high thinking | `string` or `{ text, images }` | Google's newest (2026-12-08), not ranked yet. Lettering comes out as written (covers, labels, neon signs); a transparent PNG with `providerOptions: { varg: { fal: { background: "transparent" } } }`; size with `{ varg: { fal: { resolution: "2K" } } }` (1K default, 2K, 4K, 8K = 10880x6120 at 16:9); up to 10 references; `thinking_level` minimal / medium / high. 15-25 s at 2K on varg, ~35 s at 8K. Google's own Gemini API is the route `google:nano_banana_3` (1K-4K, one image a call, 5 / 6 / 13; options under `google`); the canonical name fails over to it when fal fails, and fal-only options (8K, `num_images`, search) do not carry over. |
 | `flux_3_1_image` | ~3 (1K), ~6 (2K), ~28 (4K) | `string` or `{ text, images }` | Black Forest Labs' newest (2026-12-03), the fastest frontier image model: ~3 s an image (7-10 s end to end on varg). BFL ranks it above Nano Banana 2.1. Edits change only what the prompt names; up to 10 references keep a face, product or pet the same across scenes. Resolution 1K / 2K / 4K via `resolution` (720p → 1k, 1080p → 2k, 4k); bounding boxes via `provider_options.fal.bounding_boxes`. No painted-mask edits. |
 | `flux_3_1_image_fast` | ~2 (1K), ~4 (2K), ~11 (4K) | `string` or `{ text, images }` | The fast mode of FLUX 3.1 Image at half the price, same inputs and edits. For drafts and volume. |
 | `flux_3_image` | ~3 (1K) and up, priced per megapixel | `string` or `{ text, images }` | T2I #13. Native 2K/4K, layout control, up to 10 refs. `flux_3_image_klein` is cheaper. |
@@ -206,13 +205,13 @@ Use with `varg.imageModel("id")`. Credits are per image.
 
 **Text-to-image:**
 ```tsx
-Image({ model: varg.imageModel("nano_banana_2_1"), prompt: "a sunset over the ocean", aspectRatio: "16:9" })
+Image({ model: varg.imageModel("nano_banana_3"), prompt: "a sunset over the ocean", aspectRatio: "16:9" })
 ```
 
 **Reference editing / character consistency** (same model, pass the reference in `images`):
 ```tsx
 Image({
-  model: varg.imageModel("nano_banana_2_1"),
+  model: varg.imageModel("nano_banana_3"),
   prompt: { text: "same person in a tropical beach setting", images: [referenceImage] },
   aspectRatio: "9:16"
 })
