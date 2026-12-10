@@ -2220,7 +2220,7 @@
       "title": "AI video, image, voice and music API — Seedance 2.5, Kling 4, Veo 3.1",
       "tagline": "A prompt or photo becomes a video, image, voiceover, song or lip-synced clip through one varg API key.",
       "category": "start",
-      "version": "2.2.14",
+      "version": "2.2.15",
       "needs_key": true,
       "local": false,
       "cost": "~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5",
@@ -2263,7 +2263,7 @@
         "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_c28a0af04713.jpg",
         "alt": "A quick reel of varg generations: a cat pilot grinning in a vintage plane above golden clouds, an elephant carrying a glowing observatory under the aurora, a white sneaker in an orange dust burst and a claymation supplement jar."
       },
-      "description": "Generate AI videos, images, voiceovers and music with one varg API key. Text- and image-to-video on Seedance 2.5, Kling 4, Veo 3.1 and Wan 3; images and edits on Nano Banana 2.1, GPT Image 2.6 and FLUX 3.1; lip sync and talking avatars; ElevenLabs v4 voices; Lyria and Mureka music; captions and multi-scene renders to MP4. Use when someone asks to make or render a video, animate a photo, generate an image, create a UGC ad, product video, slideshow or talking head, add voiceover (text to speech), music, lip sync or captions, or mentions varg. Cloud mode needs only curl; local mode runs on bun + ffmpeg."
+      "description": "Generate AI videos, images, voiceovers and music with one varg API key. Text- and image-to-video on Seedance 2.5, Kling 4, Veo 3.1 and Wan 3; images and edits on Nano Banana 3, GPT Image 2.6 and FLUX 3.1; lip sync and talking avatars; ElevenLabs v4 voices; Lyria and Mureka music; captions and multi-scene renders to MP4. Use when someone asks to make or render a video, animate a photo, generate an image, create a UGC ad, product video, slideshow or talking head, add voiceover (text to speech), music, lip sync or captions, or mentions varg. Cloud mode needs only curl; local mode runs on bun + ffmpeg."
     },
     {
       "name": "varg-birthday-video",
