@@ -258,7 +258,7 @@ All generation endpoints return `202 Accepted` with a job:
 GET /v2/jobs/{id}?wait=30
 ```
 
-With `wait` (1 to 60 seconds) the request is held until the job is final or the time is up, then answers with the job as usual. Call it in a loop until `status` is `completed`, `failed` or `cancelled`:
+With `wait` (1 to 50 seconds) the request is held until the job is final or the time is up, then answers with the job as usual. Call it in a loop until `status` is `completed`, `failed` or `cancelled`:
 
 ```bash
 DEADLINE=$((SECONDS + 900))
