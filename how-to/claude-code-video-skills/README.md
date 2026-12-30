@@ -3,7 +3,7 @@
 
 **Turn a video request in any language into the best-matching agent skill, its install command and the options to offer, with no key.**
 
-**Price:** free on the main route, with no API key. Optional paid steps on the varg API: `varg-ai` (~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5), `varg-publish-skill` (free).
+**Price:** free on the main route, with no API key. Optional paid steps on the varg API: `varg-ai` (~$1.20 per 15 s video on Muse Video 2 (a new account gets $2 free after adding a card), ~$3.80 on Seedance 2.6), `varg-publish-skill` (free).
 
 <p><a href="../../how-to-make-ai-video/README.md"><img src="https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_45aff7612d54.webp" alt="On varg how to, the search box gets the request &quot;ugc ad with an ai actor holding my product&quot; and returns a UGC collection, skills and prompt cards ranked for it." width="480"></a></p>
 
@@ -44,7 +44,7 @@ Then ask your agent in plain words, for example: *"Which skill should I use to m
 ## What you need
 
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
-- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
+- `varg-ai`: ~$1.20 per 15 s video on Muse Video 2 (a new account gets $2 free after adding a card), ~$3.80 on Seedance 2.6.
 - `varg-publish-skill`: free.
 - Any agent that reads Agent Skills: Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and others ([install options](../../README.md#install)).
 
@@ -76,7 +76,7 @@ varg-publish-skill reads your skill folder or repo, checks it against the varg m
 - [How to make AI UGC ads with Claude Code (open-source Arcads alternative)](../make-ai-ugc-ads/README.md) — Turn a product photo into a phone-real UGC ad: an AI creator holds your real product, the label stays exact and the script stays FTC-safe.
 - [Claude Code video editing: cut dead air and turn podcasts into Shorts](../edit-video-with-claude-code/README.md) — Turn raw talking-head or podcast footage into a clean cut and vertical Shorts: word-level transcript, silence cuts, captions, FFmpeg.
 - [How to make a product launch video with Claude Code (HyperFrames, Remotion)](../make-a-product-launch-video/README.md) — Turn your app and a few lines of copy into a code-made launch, demo or explainer video: UI mockups, motion, charts, sound, no footage.
-- [All 33 guides](../README.md) · [all 85 skills](../../README.md#all-85-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
+- [All 39 guides](../README.md) · [all 91 skills](../../README.md#all-91-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
 
 <sub>People also search: claude code video skills · claude code video skills github · claude code video toolkit · claude code skills for video generation · claude skill video generation · best claude skills for video creation · best skill to create video with claude · ai video skill github · ai video generation skill github · claude skills marketplace · best claude code skills · how to make a claude skill · publish claude skills · agent skills for AI video</sub>
 

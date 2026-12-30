@@ -103,18 +103,24 @@
     },
     {
       "id": "models",
-      "title": "Model guides: HappyWan, Kling 4, Seedance, GPT Image 2.6, FLUX 3.1",
+      "title": "Model guides: Seedance 2.6, Kling 4.5, Muse Video 2, HappyWan, Nano Banana 3, GPT Image 2.6, FLUX 3.1",
       "skills": [
         "flux-3-1-image",
+        "flux-3-1-video",
         "gpt-image-2-6",
         "gpt-image-gif",
         "gpt-image-markup-edit",
         "gpt-image-sprite-sheet",
         "gpt-image-sticker-pack",
         "happy-wan",
+        "kling-4-5",
         "kling-4-action-montage",
         "kling-4-keyframe-film",
         "kling-4-prompting",
+        "muse-video-2",
+        "nano-banana-3",
+        "pixverse-v7",
+        "seedance-2-6",
         "varg-video-prompting"
       ]
     },
@@ -876,7 +882,8 @@
         "black forest labs flux 3.1"
       ],
       "use_cases": [
-        "use-flux-3-1-image"
+        "use-flux-3-1-image",
+        "use-flux-3-1-video"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/flux-3-1-image/SKILL.md",
       "page": "https://github.com/vargHQ/skills/blob/main/flux-3-1-image/README.md",
@@ -888,6 +895,47 @@
         "alt": "FLUX 3.1 Image outputs crossfade: a grey sofa turned emerald velvet with the room unchanged, a sleeping cat added, five pets on one holiday card, a coconut milk landing page, a nebula knitted into a blanket and a street turned to night."
       },
       "description": "Guide to Black Forest Labs' FLUX 3.1 Image on varg (flux_3_1_image and flux_3_1_image_fast): Quality vs Fast, 1K/2K/4K and how to ask for them, edits that leave every other pixel untouched (measured), up to 10 reference images for one consistent person, product or pet, layouts placed with bounding boxes, readable text, measured prices and times next to Nano Banana 2.1 and GPT Image 2.6, the exact varg MCP and REST calls, and the prompts that spread on X in launch week, each credited to its author. Use when someone asks for FLUX 3.1, flux 3.1 image, BFL's newest model, a fast or cheap image model, an edit that must not change the rest of the photo, several reference images in one picture, a poster laid out box by box, or how to prompt, size or price FLUX 3.1. Not for FLUX 3 video (flux_3) or for animating the result (varg-ai)."
+    },
+    {
+      "name": "flux-3-1-video",
+      "title": "How to use FLUX 3.1 Video — one shot from references, swaps in a clip, prices",
+      "tagline": "A person, a product and a place from your pictures become one new shot, or one thing in your clip is swapped, in under a minute.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.12 a second at 720p, $0.10 on Fast (charged)",
+      "output": "Video clips of 5-20 s with sound, 720p to 4K",
+      "stack": [
+        "FLUX 3.1 Video",
+        "FLUX 3.1 Video Fast",
+        "varg API",
+        "varg MCP",
+        "fal"
+      ],
+      "keywords": [
+        "flux 3.1 video",
+        "flux 3.1 video prompts",
+        "flux 3.1 video api",
+        "flux 3.1 video fast",
+        "reference to video ai",
+        "ai video character swap",
+        "black forest labs video model",
+        "flux 3.1 video pricing"
+      ],
+      "use_cases": [
+        "use-flux-3-1-video"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/flux-3-1-video/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/flux-3-1-video/README.md",
+      "how_to": "https://varg.ai/how-to/skills/flux-3-1-video",
+      "install": "npx skills add vargHQ/skills --skill flux-3-1-video",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_0fc3607c4f56.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_9175d8e378ea.jpg",
+        "alt": "FLUX 3.1 Video clips made on varg: a glass hummingbird drinks from a pink orchid in a greenhouse, and a paper plane glides between library shelves in warm light."
+      },
+      "description": "Guide to Black Forest Labs' FLUX 3.1 Video on varg (flux_3_1_video and flux_3_1_video_fast): 5-20 second clips with sound, one shot built from up to 8 references (photos of a person, product and place, a video for motion or camera, a voice or song), swapping a person or background in a clip you have, Quality or Fast, the role line each reference needs, why \"no music\" fails and what works, a table of failures with their fixes, when Kling 4.5, Seedance 2.6 or PixVerse V7 is the better pick, measured prices and times, and the exact varg MCP and REST calls. Use when someone asks for FLUX 3.1 Video, FLUX video from reference images, motion or camera transfer from a video, replacing the person or background in a clip, the fastest AI video model, or how to prompt, price or debug FLUX 3.1 Video. Not for stills (flux-3-1-image) or FLUX 3 (flux_3)."
     },
     {
       "name": "footage-effects",
@@ -1245,6 +1293,46 @@
       "description": "Seventeen art-directed kinetic typography templates with exact presets: typeface strobe (one word through nine faces), one-word-per-beat slams, word corridor tunnel, perspective photo wall, type specimen grid, justified manifesto, Didone city title, scanned-sheet glitch wordmark, hyphen bridge wordmark, CRT decrypt, particle burst, anime command screen, photocopy explainer, echo stack over a halftone portrait, glyph-tracking terminal camera, bitten word and liquid art reveal. Presets cover beat maths (frames per beat), letter-spacing, free font pairings for Didone, condensed, grotesk and mono looks, riso and paper palettes in hex, 3D camera values and seeded glitch timing, from Art of the Title, Practical Typography, Fonts In Use and motion designers on X. Use when someone wants a kinetic type intro, a manifesto or lyric-style type piece, a wordmark animation or a typographic poster in motion. NOT for subtitles (caption-styles) or broadcast lower thirds (title-design)."
     },
     {
+      "name": "kling-4-5",
+      "title": "How to use Kling 4.5 Preview — 45-second multi-shot video with sound, prices",
+      "tagline": "A numbered shooting script or one finished picture becomes up to 45 seconds of video with sound, and drafts cost a quarter of the price.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.05 a second at 480p, $0.20 at 1080p (5 s charged $0.99)",
+      "output": "Video clips of 3-45 s with sound, 480p or 1080p",
+      "stack": [
+        "Kling 4.5 Preview",
+        "varg API",
+        "varg MCP",
+        "fal"
+      ],
+      "keywords": [
+        "kling 4.5",
+        "kling 4.5 preview",
+        "kling 4.5 prompts",
+        "kling 4.5 api",
+        "kling 4.5 anime",
+        "45 second ai video",
+        "kling 4.5 vs seedance 2.6",
+        "kling 4.5 pricing"
+      ],
+      "use_cases": [
+        "use-kling-4-5"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/kling-4-5/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/kling-4-5/README.md",
+      "how_to": "https://varg.ai/how-to/skills/kling-4-5",
+      "install": "npx skills add vargHQ/skills --skill kling-4-5",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_17deb934f6a6.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_c6cfc3cb7ca0.jpg",
+        "alt": "A Kling 4.5 clip made on varg: a red vintage motorcycle leans through a coastal cliff road at sunset while the camera follows from behind."
+      },
+      "description": "Guide to Kuaishou's Kling 4.5 Preview video model on varg (kling_v4_5): 3-45 second clips with sound in one generation, 480p drafts at a quarter of the 1080p price, text or a first and last frame, how to write the numbered shot script whose cuts land on the written second, how to carry many references on one sheet, anime and hand-drawn action prompts, dialogue timing, a table of failures with their fixes, when Seedance 2.6, Muse Video 2 or Kling 4 is the better pick, prices, and the exact varg MCP and REST calls. Use when someone asks for Kling 4.5, Kling 4.5 Preview, a 45-second AI video, an AI anime fight, a storyboard turned into a video, a cheap 480p draft, or how to prompt, price or debug Kling 4.5. Not for Kling 4 (kling_v4), which takes reference images and elements: use kling-4-prompting."
+    },
+    {
       "name": "kling-4-action-montage",
       "title": "AI action montage on Kling 4 — 30-second BMX, dance and chase takes",
       "tagline": "Three or four key stills and a one-line prompt become a 30-second Kling 4 trick, dance or chase montage with a crash ending.",
@@ -1349,7 +1437,8 @@
       ],
       "use_cases": [
         "image-to-video-ai",
-        "kling-4-and-seedance-prompt-guide"
+        "kling-4-and-seedance-prompt-guide",
+        "use-kling-4-5"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/kling-4-prompting/SKILL.md",
       "page": "https://github.com/vargHQ/skills/blob/main/kling-4-prompting/README.md",
@@ -1650,6 +1739,88 @@
       "description": "Make a one-minute character monologue that plays like a filmed scene: one base still, three more camera angles of the same moment, one voice track with acting tags, the audio cut into parts under 15 seconds at the pauses, each part lip-synced to its own angle with a performance prompt, then an edit that changes angle on every part. Includes the angle prompts, the voice script format with bracketed directions, the per-shot performance prompt, the varg calls and the checks. Use when someone wants a character to deliver a speech, rant, confession, villain monologue, \"explains X in character\" sketch, parody address or documentary-style interview with consistent face and voice for 30 to 90 seconds, or says their talking AI character looks like a frozen avatar. For a remake of an existing scene use scene-recast-video; for the joke and the rules for real people use ai-parody-video; for a two-host show use varg-podcast-video."
     },
     {
+      "name": "muse-video-2",
+      "title": "How to use Muse Video 2 — people who talk, multi-shot video, $0.08 a second",
+      "tagline": "A few lines of dialogue and a kind of footage become a 4 to 30 second scene with people who talk, at 8 cents a second.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.08 a second with sound; stills $0.01 (charged)",
+      "output": "720p clips of 4-30 s with speech and sound; images",
+      "stack": [
+        "Muse Video 2",
+        "Muse Image 2",
+        "varg API",
+        "varg MCP",
+        "fal"
+      ],
+      "keywords": [
+        "muse video 2",
+        "muse video 2 prompts",
+        "muse video 2 api",
+        "meta muse video",
+        "meta ai video generator",
+        "muse image 2",
+        "muse video 2 vs kling 4.5",
+        "ai video with dialogue"
+      ],
+      "use_cases": [
+        "use-muse-video-2"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/muse-video-2/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/muse-video-2/README.md",
+      "how_to": "https://varg.ai/how-to/skills/muse-video-2",
+      "install": "npx skills add vargHQ/skills --skill muse-video-2",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_2c8ccde91795.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_6aa34a2f28a3.jpg",
+        "alt": "Muse Video 2 clips made on varg: a child in a yellow raincoat splashing after a paper boat, and a red-haired woman buying a skewer at a night market and feeding it to a grey terrier."
+      },
+      "description": "Guide to Meta's Muse Video 2 on varg (muse_video_2) and its image partner Muse Image 2 (muse_image_2): 4-30 second 720p clips with speech and sound at $0.08 a second, the talking selfies, interviews and acting shots it is best at, how to write a line so the right person says it once, shot lists with time ranges, a first frame or up to 20 reference images and 5 voices, $0.01 stills for the first frame, a table of failures with their fixes, when Seedance 2.6 or Kling 4.5 is the better pick, and the exact varg MCP and REST calls. Use when someone asks for Muse Video 2, Muse Image 2, Meta's AI video model, a cheap AI video with dialogue, an AI selfie or UGC video, a street interview, a talking character, or how to prompt, price or debug Muse."
+    },
+    {
+      "name": "nano-banana-3",
+      "title": "How to use Nano Banana 3 — precise photo edits, exact text, transparent PNGs",
+      "tagline": "One sentence changes one thing in a photo, spells a label as written, or makes a PNG with real transparency, from 5 cents an image.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.05 an image at 1K, $0.07 at 2K, $0.41 at 8K (charged)",
+      "output": "Images, edits and transparent PNGs up to 8K",
+      "stack": [
+        "Nano Banana 3",
+        "varg API",
+        "varg MCP",
+        "fal",
+        "Gemini API"
+      ],
+      "keywords": [
+        "nano banana 3",
+        "nano banana 3 prompts",
+        "nano banana 3 api",
+        "nano banana 3 transparent background",
+        "nano banana 3 vs gpt image 2.6",
+        "google image model",
+        "ai photo editing",
+        "nano banana 3 pricing"
+      ],
+      "use_cases": [
+        "use-nano-banana-3"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/nano-banana-3/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/nano-banana-3/README.md",
+      "how_to": "https://varg.ai/how-to/skills/nano-banana-3",
+      "install": "npx skills add vargHQ/skills --skill nano-banana-3",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_ede604e88157.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_842a772d0a62.jpg",
+        "alt": "Nano Banana 3 images made on varg: a coffee bag that reads BANANA BREAD ROAST, an orange poster that reads PRECISE., a neon sign, and one living room whose sofa turns yellow, gets a cat and moves to evening light."
+      },
+      "description": "Guide to Google's Nano Banana 3 image model on varg (nano_banana_3): change one thing in a photo and keep the rest (measured pixel by pixel), exact words on labels, posters and signs, transparent PNGs with a real alpha channel, up to 10 reference images, masks, web and image search, 1K to 8K, how to phrase an edit so nothing else moves, a table of failures with their fixes, when GPT Image 2.6, Seedream 5.5 or Muse Image 2 is the better pick, prices, and the exact varg MCP and REST calls. Use when someone asks for Nano Banana 3, a transparent PNG or sticker, an edit that must not touch the rest of the photo, a product photo on a new background, readable text in an AI image, an 8K image, or how to prompt, size or price Nano Banana 3. For the older nano_banana_2_1 the prompt rules carry over, without the alpha channel, masks and 8K."
+    },
+    {
       "name": "paper-shaders",
       "title": "Paper Shaders for video — animated gradient backgrounds and logo stings",
       "tagline": "Brand colors and a logo become frame-exact Paper Shaders backgrounds, textures and logo stings that render the same every time.",
@@ -1690,6 +1861,46 @@
       "description": "Turns Paper Shaders (30 WebGL shaders: mesh and grain gradients, god rays, liquid metal, smoke ring, dithering, halftone, paper texture and more) into frame-exact backgrounds, textures and logo stings for HyperFrames or Remotion videos, in brand colors, with nine tested presets and 11 researched looks (liquid metal field, god rays, mesh and grain gradients, dithered gradient, marbled ink, paper, contour lines, hand-drawn burst, gradient flow, datamosh rain) with numbers from Inigo Quilez, Paper's designers and Lucas Pope. Every frame is drawn from timeline time, so renders are seekable, parallel and repeatable, and spend no varg credits. Use when a video needs an animated shader background, a grain, dither, halftone or paper look on graphics or stills, or a logo reveal or sting. NOT for generating footage (use varg-ai), grading or film grain on real footage (HyperFrames media treatments), warping existing layers (HyperFrames data-vfx-chain), 3D scenes (a Three.js skill) or shaders for websites."
     },
     {
+      "name": "pixverse-v7",
+      "title": "How to use PixVerse V7 — 60-second AI video with timed cuts, prices",
+      "tagline": "A shot list with start times becomes up to 60 seconds of video in one generation, from about 4 cents a second.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.036 a second at 480p, $0.07 at 720p, $0.14 at 1080p (8 s at 720p charged $0.57)",
+      "output": "Video clips of 3-60 s, 480p to 2K, sound optional",
+      "stack": [
+        "PixVerse V7",
+        "varg API",
+        "varg MCP",
+        "fal"
+      ],
+      "keywords": [
+        "pixverse v7",
+        "pixverse v7 prompts",
+        "pixverse v7 api",
+        "60 second ai video",
+        "one minute ai video generator",
+        "pixverse v7 vs kling 4.5",
+        "pixverse v7 pricing",
+        "long ai video generator"
+      ],
+      "use_cases": [
+        "use-pixverse-v7"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/pixverse-v7/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/pixverse-v7/README.md",
+      "how_to": "https://varg.ai/how-to/skills/pixverse-v7",
+      "install": "npx skills add vargHQ/skills --skill pixverse-v7",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_2460ff260dad.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_fc0255d3a9d3.jpg",
+        "alt": "A PixVerse V7 clip made on varg: a clay astronaut on a small moon waters a flower and it lights up under a row of stars."
+      },
+      "description": "Guide to PixVerse V7 on varg (pixverse_v7): 3-60 second videos in one generation, 480p to 2K, sound as a free switch, up to 30 reference images and 5 audio clips, how to write the shot list with start times in brackets that it cuts to, what holds and what drifts after 28 seconds, readable labels on products, dialogue for two speakers, a table of failures with their fixes, when Kling 4.5, Seedance 2.6 or FLUX 3.1 Video is the better pick, measured prices, and the exact varg MCP and REST calls. Use when someone asks for PixVerse V7, a 60-second or one-minute AI video in one generation, a cheap long AI video, a timed product ad with readable text, a silent AI clip, or how to prompt, price or debug PixVerse V7. Not for PixVerse V6 (pixverse_v6_max)."
+    },
+    {
       "name": "product-photo-to-video",
       "title": "Turn a product photo into an AI video ad — Seedance 2.5 or Kling 4",
       "tagline": "One to three product photos become a multi-shot product video with the label kept exact and the real packshot on the last second.",
@@ -1720,7 +1931,9 @@
       "use_cases": [
         "product-photo-to-video",
         "use-flux-3-1-image",
-        "ai-virtual-try-on-video"
+        "ai-virtual-try-on-video",
+        "use-pixverse-v7",
+        "use-nano-banana-3"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/product-photo-to-video/SKILL.md",
       "page": "https://github.com/vargHQ/skills/blob/main/product-photo-to-video/README.md",
@@ -1816,6 +2029,47 @@
         "alt": "An old wizard in a blue star robe does a goofy dance in a retro kitchen: an invented character recast into a stock dance clip, same moves, same room."
       },
       "description": "Remake a known scene with a new cast: give a video model a short reference clip (a film scene, a dance, a fight, a news shot, a meme) plus photos of your own characters and a \"replace, keep, never\" prompt, and get your version with the motion, timing, camera and cuts of the original. Covers trimming the clip, character references, the recast prompt, new dialogue, the first-frame lock, the motion-only plate (greyscale or depth), three varg routes (Seedance 2.5 with a video reference, MiniMax H3 Max Recast, Wan 3), a frame-by-frame check against the source and a stacked original-vs-remake export. Use when someone wants a parody of a movie scene, \"this scene but with X\", a character swap, a motion-control remake, a live-action version of a game or anime scene, a meme recast, or asks how the Higgsfield Genjutsu / Seedance video-reference remakes on X are made. For the joke, format choice and the rules for real people use ai-parody-video; for a talking monologue use multi-angle-monologue."
+    },
+    {
+      "name": "seedance-2-6",
+      "title": "How to use Seedance 2.6 — timed shot lists, 30 reference images, 4K, prices",
+      "tagline": "A timed shot list, a cast of reference files or a video becomes a 4 to 30 second clip with sound, up to native 4K.",
+      "category": "models",
+      "version": "1.0.0",
+      "needs_key": true,
+      "local": false,
+      "cost": "$0.26 a second at 720p, $0.63 at 1080p, $1.02 at 4K (estimates; a 15 s clip was charged $3.81)",
+      "output": "Video clips of 4-30 s with sound, 720p to 4K",
+      "stack": [
+        "Seedance 2.6",
+        "varg API",
+        "varg MCP",
+        "BytePlus",
+        "fal"
+      ],
+      "keywords": [
+        "seedance 2.6",
+        "seedance 2.6 prompts",
+        "seedance 2.6 api",
+        "seedance 2.6 vs 2.5",
+        "seedance 2.6 reference images",
+        "seedance 2.6 pricing",
+        "seedance 4k",
+        "bytedance video model"
+      ],
+      "use_cases": [
+        "use-seedance-2-6"
+      ],
+      "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/seedance-2-6/SKILL.md",
+      "page": "https://github.com/vargHQ/skills/blob/main/seedance-2-6/README.md",
+      "how_to": "https://varg.ai/how-to/skills/seedance-2-6",
+      "install": "npx skills add vargHQ/skills --skill seedance-2-6",
+      "preview": {
+        "webp": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_0a0eb45feac5.webp",
+        "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_690343db5a92.jpg",
+        "alt": "Seedance 2.6 clips made on varg: a skier carving a powder slope in a seven-shot film, a duck mascot copying a dance from a video, and a grey terrier running through a night market with a red umbrella."
+      },
+      "description": "Guide to ByteDance's Seedance 2.6 video model on varg (seedance_2_6): 4-30 second clips with sound at 720p, 1080p or native 4K, what each attachment does (first frame, first and last frame, up to 30 reference images, 10 videos and 10 audio clips, a video to edit or extend), how to write the timed shot list it follows, sound and dialogue markers, a table of failures with their fixes, when Seedance 2.5, Kling 4.5 or Muse Video 2 is the better pick, measured prices, and the exact varg MCP and REST calls. Use when someone asks for Seedance 2.6, a Seedance prompt with timestamps, a multi-shot AI video, a 4K AI video, motion transfer from a video, one cast from many reference images, or how to prompt, price or debug Seedance 2.6. For Seedance 2.5 the prompt rules are the same; only the limits and the price differ."
     },
     {
       "name": "short-form-ffmpeg-cookbook",
@@ -2217,20 +2471,20 @@
     },
     {
       "name": "varg-ai",
-      "title": "AI video, image, voice and music API — Seedance 2.5, Kling 4, Veo 3.1",
+      "title": "AI video, image, voice and music API — Seedance 2.6, Kling 4.5, Muse Video 2",
       "tagline": "A prompt or photo becomes a video, image, voiceover, song or lip-synced clip through one varg API key.",
       "category": "start",
-      "version": "2.2.18",
+      "version": "2.2.19",
       "needs_key": true,
       "local": false,
-      "cost": "~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5",
+      "cost": "~$1.20 per 15 s video on Muse Video 2 (a new account gets $2 free after adding a card), ~$3.80 on Seedance 2.6",
       "output": "MP4 clips, images, speech and music files",
       "stack": [
         "varg API",
-        "Seedance 2.5",
-        "Kling 4",
-        "Veo 3.1",
-        "Nano Banana 2.1",
+        "Seedance 2.6",
+        "Kling 4.5",
+        "Muse Video 2",
+        "Nano Banana 3",
         "GPT Image 2.6",
         "ElevenLabs v4",
         "Lyria 3.5"
@@ -2239,9 +2493,9 @@
         "ai video generator api",
         "text to video",
         "image to video",
-        "seedance 2.5 api",
-        "kling 4 api",
-        "veo 3.1",
+        "seedance 2.6 api",
+        "kling 4.5 api",
+        "muse video 2 api",
         "ai voiceover",
         "lip sync ai"
       ],
@@ -2252,7 +2506,13 @@
         "add-ai-voiceover-to-video",
         "use-happywan",
         "use-flux-3-1-image",
-        "claude-code-video-skills"
+        "claude-code-video-skills",
+        "use-seedance-2-6",
+        "use-kling-4-5",
+        "use-muse-video-2",
+        "use-pixverse-v7",
+        "use-flux-3-1-video",
+        "use-nano-banana-3"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/varg-ai/SKILL.md",
       "page": "https://github.com/vargHQ/skills/blob/main/varg-ai/README.md",
@@ -2263,7 +2523,7 @@
         "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_c28a0af04713.jpg",
         "alt": "A quick reel of varg generations: a cat pilot grinning in a vintage plane above golden clouds, an elephant carrying a glowing observatory under the aurora, a white sneaker in an orange dust burst and a claymation supplement jar."
       },
-      "description": "Generate AI videos, images, voiceovers and music with one varg API key. Text- and image-to-video on Seedance 2.5, Kling 4, Veo 3.1 and Wan 3; images and edits on Nano Banana 3, GPT Image 2.6 and FLUX 3.1; lip sync and talking avatars; ElevenLabs v4 voices; Lyria and Mureka music; captions and multi-scene renders to MP4. Use when someone asks to make or render a video, animate a photo, generate an image, create a UGC ad, product video, slideshow or talking head, add voiceover (text to speech), music, lip sync or captions, or mentions varg. Cloud mode needs only curl; local mode runs on bun + ffmpeg."
+      "description": "Generate AI videos, images, voiceovers and music with one varg API key. Text- and image-to-video on Seedance 2.6, Kling 4.5, Muse Video 2 and Wan 3; images and edits on Nano Banana 3, GPT Image 2.6 and FLUX 3.1; lip sync and talking avatars; ElevenLabs v4 voices; Lyria and Mureka music; captions and multi-scene renders to MP4. Use when someone asks to make or render a video, animate a photo, generate an image, create a UGC ad, product video, slideshow or talking head, add voiceover (text to speech), music, lip sync or captions, or mentions varg. Cloud mode needs only curl; local mode runs on bun + ffmpeg."
     },
     {
       "name": "varg-birthday-video",
@@ -2529,7 +2789,11 @@
         "use-flux-3-1-image",
         "make-game-sprite-sheets-with-ai",
         "ai-virtual-try-on-video",
-        "make-ai-parody-videos"
+        "make-ai-parody-videos",
+        "use-seedance-2-6",
+        "use-muse-video-2",
+        "use-flux-3-1-video",
+        "use-nano-banana-3"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/varg-character-design/SKILL.md",
       "page": "https://github.com/vargHQ/skills/blob/main/varg-character-design/README.md",
@@ -3283,29 +3547,30 @@
     },
     {
       "name": "varg-video-prompting",
-      "title": "How to prompt AI video models — Seedance 2.5, Kling 4, Veo 3.1 and Wan 3",
+      "title": "How to prompt AI video models — Seedance 2.6, Kling 4.5, Muse Video 2 and Wan 3",
       "tagline": "A shot list becomes the right model per shot, structured prompts with reference roles, locked audio and a QA check per clip.",
       "category": "models",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "needs_key": true,
       "local": false,
       "cost": null,
       "output": "Model picks, prompts and a QA defect list",
       "stack": [
         "varg API",
+        "Seedance 2.6",
         "Seedance 2.5",
-        "Kling 4",
-        "Veo 3.1",
+        "Kling 4.5",
+        "Muse Video 2",
         "Wan 3",
-        "Nano Banana 2.1",
+        "Nano Banana 3",
         "ElevenLabs v4",
         "Lyria 3.5"
       ],
       "keywords": [
-        "how to prompt seedance 2.5",
+        "how to prompt seedance 2.6",
         "ai video prompts",
         "best ai video model",
-        "veo 3.1 prompts",
+        "kling 4.5 prompts",
         "image to video prompt",
         "consistent character ai video",
         "ai lip sync"
@@ -3324,7 +3589,7 @@
         "jpg": "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_26e9eaca719b.jpg",
         "alt": "One approved first frame animated by three video models side by side: a white supercar lifts off on jet thrusters over wet rails at night."
       },
-      "description": "How to prompt varg's video, image, voice and music models so shots come out right on the first or second take: the working loop (references, look bible, environment master, character sheets, approved stills, audio lock, animate, QA), which model for which shot (Seedance 2.5, Kling 4, Veo 3.1, Wan 3, Nano Banana 2.1, GPT Image 2.5, ElevenLabs v4, Lyria, lip sync), prompt anatomy for video, stills and edits, what @image1, @video1 and @audio1 references copy, dialogue and voice rules, a frame and audio QA checklist, and gotchas from paid runs. Use when someone asks to \"prompt Seedance\", write a Kling or Veo prompt, pick a \"varg video model\" or asks \"which model\", does \"image to video\" or \"video to video\", needs a \"consistent character\" or location, makes \"storyboard stills\" or key frames, wants dialogue or lip sync, or asks why a clip looks like AI slop, drifted or ignored the prompt."
+      "description": "How to prompt varg's video, image, voice and music models so shots come out right on the first or second take: the working loop (references, look bible, environment master, character sheets, approved stills, audio lock, animate, QA), which model for which shot (Seedance 2.6 and 2.5, Kling 4.5 and 4, Muse Video 2, PixVerse V7, HappyWan, Wan 3, Nano Banana 3, GPT Image 2.6, ElevenLabs v4, Lyria, lip sync), prompt anatomy for video, stills and edits, what @image1, @video1 and @audio1 references copy, dialogue and voice rules, a frame and audio QA checklist, and gotchas from paid runs. Use when someone asks to \"prompt Seedance\", write a Kling or Veo prompt, pick a \"varg video model\" or asks \"which model\", does \"image to video\" or \"video to video\", needs a \"consistent character\" or location, makes \"storyboard stills\" or key frames, wants dialogue or lip sync, or asks why a clip looks like AI slop, drifted or ignored the prompt."
     },
     {
       "name": "video-animate",
@@ -3523,7 +3788,11 @@
         "make-an-ai-movie",
         "add-ai-voiceover-to-video",
         "use-happywan",
-        "make-stickman-videos-with-ai"
+        "make-stickman-videos-with-ai",
+        "use-seedance-2-6",
+        "use-kling-4-5",
+        "use-muse-video-2",
+        "use-pixverse-v7"
       ],
       "skill_md": "https://raw.githubusercontent.com/vargHQ/skills/main/video-script/SKILL.md",
       "page": "https://github.com/vargHQ/skills/blob/main/video-script/README.md",
@@ -3815,7 +4084,7 @@
     {
       "slug": "image-to-video-ai",
       "title": "Image to video AI: how to turn a photo into a video with Seedance or Kling",
-      "one_liner": "Turn any photo into a moving clip on Seedance 2.5, Kling 4, Veo 3.1 or Wan 3 with one varg key, or into a looping GIF.",
+      "one_liner": "Turn any photo into a moving clip on Kling 4.5, Seedance 2.6, Muse Video 2 or Wan 3 with one varg key, or into a looping GIF.",
       "start_with": "varg-ai",
       "skills": [
         "varg-ai",
@@ -4619,6 +4888,162 @@
       ],
       "page": "https://github.com/vargHQ/skills/blob/main/how-to/make-stickman-videos-with-ai/README.md",
       "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/make-stickman-videos-with-ai/README.md"
+    },
+    {
+      "slug": "use-seedance-2-6",
+      "title": "How to use Seedance 2.6: timed prompts, references, 4K",
+      "one_liner": "Write a shot list with seconds, attach up to 30 reference images, a video or a voice, and get a 4 to 30 second clip with sound at up to 4K, from $0.26 a second on varg.",
+      "start_with": "seedance-2-6",
+      "skills": [
+        "seedance-2-6",
+        "varg-ai",
+        "varg-character-design",
+        "video-script"
+      ],
+      "queries": [
+        "seedance 2.6",
+        "seedance 2.6 prompts",
+        "seedance 2.6 prompt guide",
+        "seedance 2.6 api",
+        "seedance 2.6 vs seedance 2.5",
+        "seedance 2.6 reference images",
+        "seedance 2.6 4k",
+        "seedance 2.6 pricing",
+        "how to use seedance 2.6",
+        "ai motion transfer from video"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-seedance-2-6/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-seedance-2-6/README.md"
+    },
+    {
+      "slug": "use-kling-4-5",
+      "title": "How to use Kling 4.5: 45-second multi-shot AI video",
+      "one_liner": "Write a numbered shooting script or attach a first frame and get up to 45 seconds of 1080p video with sound in one generation, with drafts at $0.05 a second on varg.",
+      "start_with": "kling-4-5",
+      "skills": [
+        "kling-4-5",
+        "varg-ai",
+        "video-script",
+        "kling-4-prompting"
+      ],
+      "queries": [
+        "kling 4.5",
+        "kling 4.5 preview",
+        "kling 4.5 prompts",
+        "kling 4.5 prompt guide",
+        "kling 4.5 api",
+        "kling 4.5 pricing",
+        "kling 4.5 anime",
+        "kling 4.5 vs seedance 2.6",
+        "how to use kling 4.5",
+        "45 second ai video generator"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-kling-4-5/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-kling-4-5/README.md"
+    },
+    {
+      "slug": "use-muse-video-2",
+      "title": "How to use Muse Video 2: AI video with people who talk",
+      "one_liner": "Make selfie clips, interviews and small scenes with natural speech from text alone, 4 to 30 seconds at 720p, for $0.08 a second on varg.",
+      "start_with": "muse-video-2",
+      "skills": [
+        "muse-video-2",
+        "varg-ai",
+        "varg-character-design",
+        "video-script"
+      ],
+      "queries": [
+        "muse video 2",
+        "muse video 2 prompts",
+        "muse video 2 prompt guide",
+        "muse video 2 api",
+        "meta muse video 2",
+        "meta ai video generator",
+        "muse image 2",
+        "muse video 2 pricing",
+        "how to use muse video 2",
+        "ai video with talking people"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-muse-video-2/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-muse-video-2/README.md"
+    },
+    {
+      "slug": "use-pixverse-v7",
+      "title": "How to use PixVerse V7: one-minute AI video in one take",
+      "one_liner": "Write a shot list with start times and get up to 60 seconds of video in one generation, with sound if you ask for it, from $0.036 a second on varg.",
+      "start_with": "pixverse-v7",
+      "skills": [
+        "pixverse-v7",
+        "varg-ai",
+        "video-script",
+        "product-photo-to-video"
+      ],
+      "queries": [
+        "pixverse v7",
+        "pixverse v7 prompts",
+        "pixverse v7 prompt guide",
+        "pixverse v7 api",
+        "pixverse v7 pricing",
+        "60 second ai video generator",
+        "one minute ai video",
+        "long ai video generator",
+        "how to use pixverse v7",
+        "pixverse v7 vs kling 4.5"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-pixverse-v7/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-pixverse-v7/README.md"
+    },
+    {
+      "slug": "use-flux-3-1-video",
+      "title": "How to use FLUX 3.1 Video: references, swaps and prices",
+      "one_liner": "Build one short shot from a person, a product and a place, or swap one thing in a clip you have, with Black Forest Labs' FLUX 3.1 Video, from $0.10 a second on varg.",
+      "start_with": "flux-3-1-video",
+      "skills": [
+        "flux-3-1-video",
+        "varg-ai",
+        "flux-3-1-image",
+        "varg-character-design"
+      ],
+      "queries": [
+        "flux 3.1 video",
+        "flux 3.1 video prompts",
+        "flux 3.1 video api",
+        "flux 3.1 video fast vs quality",
+        "flux 3.1 video references",
+        "flux 3.1 video pricing",
+        "reference to video ai",
+        "swap a person in a video with ai",
+        "how to use flux 3.1 video",
+        "black forest labs video"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-flux-3-1-video/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-flux-3-1-video/README.md"
+    },
+    {
+      "slug": "use-nano-banana-3",
+      "title": "How to use Nano Banana 3: edits, exact text, clean PNGs",
+      "one_liner": "Change one thing in a photo and keep the rest, print words exactly as written, and cut out objects with real transparency with Google's Nano Banana 3, from $0.05 an image on varg.",
+      "start_with": "nano-banana-3",
+      "skills": [
+        "nano-banana-3",
+        "varg-ai",
+        "varg-character-design",
+        "product-photo-to-video"
+      ],
+      "queries": [
+        "nano banana 3",
+        "nano banana 3 prompts",
+        "nano banana 3 prompt guide",
+        "nano banana 3 api",
+        "nano banana 3 transparent background",
+        "nano banana 3 vs gpt image 2.6",
+        "nano banana 3 pricing",
+        "nano banana 3 8k",
+        "how to use nano banana 3",
+        "edit photo without changing the rest ai"
+      ],
+      "page": "https://github.com/vargHQ/skills/blob/main/how-to/use-nano-banana-3/README.md",
+      "markdown": "https://raw.githubusercontent.com/vargHQ/skills/main/how-to/use-nano-banana-3/README.md"
     }
   ]
 }

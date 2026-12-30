@@ -45,7 +45,7 @@ Then ask your agent in plain words, for example: *"Add a warm, unhurried narrato
 
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
 - `video-sound`: ~$0.01–0.02 per voice line, $0.01–0.06 per sound effect, $0.05 per 20 s music bed; mixing free.
-- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
+- `varg-ai`: ~$1.20 per 15 s video on Muse Video 2 (a new account gets $2 free after adding a card), ~$3.80 on Seedance 2.6.
 - Any agent that reads Agent Skills: Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and others ([install options](../../README.md#install)).
 
 ## FAQ
@@ -76,7 +76,7 @@ The skills master social cuts to -14 LUFS (ecommerce-video-edit, varg-birthday-v
 - [How to make an AI movie or short film with Claude Code, script to final cut](../make-an-ai-movie/README.md) — Turn an idea into an AI short film: script, real references, moodboard, cast passports, approved stills, animated shots, sound and QA.
 - [How to make a product launch video with Claude Code (HyperFrames, Remotion)](../make-a-product-launch-video/README.md) — Turn your app and a few lines of copy into a code-made launch, demo or explainer video: UI mockups, motion, charts, sound, no footage.
 - [How to make an AI talking avatar video from a photo (lip sync, podcasts)](../make-an-ai-talking-avatar-video/README.md) — Turn a photo and a script into a lip-synced talking avatar, a keynote speaker clip or a two-host AI podcast with steady faces.
-- [All 33 guides](../README.md) · [all 85 skills](../../README.md#all-85-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
+- [All 39 guides](../README.md) · [all 91 skills](../../README.md#all-91-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
 
 <sub>Often compared with: CapCut, Canva.</sub><br>
 <sub>People also search: ai voiceover for video · ai voiceover generator · ai voiceover free · how to make a video with ai voice over · how to make ai video voice over · ai sound design for video · ai sound design generator for video · ai sound design for video free · ai voiceover text to speech · calm female AI text-to-speech voiceover natural 2026 · best text-to-speech API calm female voice natural 2026 · ffmpeg sidechaincompress duck sound effects under dialogue</sub>

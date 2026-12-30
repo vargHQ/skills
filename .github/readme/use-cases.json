@@ -727,7 +727,7 @@
   "slug": "image-to-video-ai",
   "h1": "Image to video AI: how to turn a photo into a video with Seedance or Kling",
   "short_title": "Image to video",
-  "one_liner": "Turn any photo into a moving clip on Seedance 2.5, Kling 4, Veo 3.1 or Wan 3 with one varg key, or into a looping GIF.",
+  "one_liner": "Turn any photo into a moving clip on Kling 4.5, Seedance 2.6, Muse Video 2 or Wan 3 with one varg key, or into a looping GIF.",
   "queries": [
    "image to video ai",
    "photo to video ai",
@@ -766,7 +766,7 @@
   "skills": [
    {
     "name": "varg-ai",
-    "role": "one key for Seedance 2.5, Kling 4, Veo 3.1 and Wan 3 image-to-video"
+    "role": "one key for image-to-video on Kling 4.5, Seedance 2.6, Muse Video 2 and Wan 3"
    },
    {
     "name": "varg-video-prompting",
@@ -1849,7 +1849,7 @@
    },
    {
     "name": "varg-video-prompting",
-    "role": "the working loop and prompt anatomy for Seedance 2.5, Kling 4, Veo 3.1 and Wan 3"
+    "role": "the working loop, prompt anatomy and which model for which shot, from Seedance 2.6 and Kling 4.5 to Wan 3"
    },
    {
     "name": "kling-4-prompting",
@@ -3656,6 +3656,566 @@
    "claude-code-motion-graphics",
    "add-ai-voiceover-to-video",
    "add-captions-to-video"
+  ]
+ },
+ {
+  "slug": "use-seedance-2-6",
+  "h1": "How to use Seedance 2.6: timed prompts, references, 4K",
+  "short_title": "Seedance 2.6",
+  "one_liner": "Write a shot list with seconds, attach up to 30 reference images, a video or a voice, and get a 4 to 30 second clip with sound at up to 4K, from $0.26 a second on varg.",
+  "answer": "**Short answer:** install [`seedance-2-6`](../../seedance-2-6/README.md) and ask your agent for the scene. Write the prompt as a timed shot list in whole seconds, one action per range, no shot under 2 seconds. Seedance 2.6 (ByteDance, out 2026-12-18) runs 4 to 30 seconds with sound at 720p, 1080p or native 4K; 5 seconds is $1.29, $3.17 or $5.11 on varg. In our seven-shot ski film the cuts came within about 1 second of the ones we asked for. Give every reference file a job by name (`@Image1`, `@Video1`, `@Audio1`). It refuses photos of real people as a frame or a reference.",
+  "queries": [
+   "seedance 2.6",
+   "seedance 2.6 prompts",
+   "seedance 2.6 prompt guide",
+   "seedance 2.6 api",
+   "seedance 2.6 vs seedance 2.5",
+   "seedance 2.6 reference images",
+   "seedance 2.6 4k",
+   "seedance 2.6 pricing",
+   "how to use seedance 2.6",
+   "ai motion transfer from video"
+  ],
+  "demand": [
+   {
+    "signal": "Artificial Analysis (2026-12-30)",
+    "detail": "second for image to video with sound (Elo 1217) and third for text to video (1236)",
+    "value": "#2 / #3"
+   },
+   {
+    "signal": "Questions people ask about it",
+    "detail": "whether 2.5 prompts still work, whether it follows timestamps, whether Auto length is safe with a timed prompt",
+    "value": "3 of 7"
+   }
+  ],
+  "skills": [
+   {
+    "name": "seedance-2-6",
+    "role": "the model guide: which mode runs for what you attach, the timed prompt template with eight tested rules, sound markers, prices, failure fixes"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for Seedance 2.6 and every other video, image, voice and music model"
+   },
+   {
+    "name": "varg-character-design",
+    "role": "a character sheet to attach as @Image1 so the same character appears in every shot"
+   },
+   {
+    "name": "video-script",
+    "role": "a script and a timecoded beat sheet to turn into the shot list"
+   }
+  ],
+  "start_with": "seedance-2-6",
+  "needs_key": true,
+  "example_prompts": [
+   "Make a 15-second ski film with Seedance 2.6: seven shots, no shot under 2 seconds, natural sound, no music.",
+   "Copy the camera move from ./orbit.mp4 onto my product ./bottle.png with Seedance 2.6.",
+   "Price this shot list on Seedance 2.6 at 720p, 1080p and 4K before you run anything.",
+   "Draft the beats on a cheaper model first, then run the keeper on Seedance 2.6."
+  ],
+  "faq": [
+   {
+    "q": "Does Seedance 2.6 follow timestamps?",
+    "a": "Closely. In a public test 115 of 127 timed actions landed within half a second. In our film shots under 2 seconds were stretched, so keep every range at 2 seconds or more and use whole seconds."
+   },
+   {
+    "q": "Is Seedance 2.6 better than Seedance 2.5?",
+    "a": "It ranks higher on both Artificial Analysis boards and makes native 4K. Testers disagree on talking people: closer cuts and cleaner sound on 2.6, better speech with action on 2.5. For one talking person, run a take on each."
+   },
+   {
+    "q": "Should I use Auto length with a timed prompt?",
+    "a": "No. Auto picks 4 to 30 seconds by itself, so it can cut the script and it changes the price. Set the duration to the second your last action ends."
+   },
+   {
+    "q": "How many reference files can I attach?",
+    "a": "Up to 30 images, 10 videos and 10 audio clips. One image alone is the first frame and two are the first and last frame, so add a third image when you want references."
+   },
+   {
+    "q": "How much does Seedance 2.6 cost?",
+    "a": "On varg, 5 seconds is $1.29 at 720p, $3.17 at 1080p and $5.11 at 4K (estimates of 2026-12-30). The seconds of a reference video are billed too. There is no 480p draft: test the beats on Kling 4.5 at 480p or Muse Video 2."
+   },
+   {
+    "q": "Can I use a photo of a real person?",
+    "a": "No, it is refused as a frame and as a reference. Describe the person in words or use a generated character."
+   }
+  ],
+  "alternatives": [
+   "Kling 4.5",
+   "Muse Video 2",
+   "HappyWan"
+  ],
+  "related": [
+   "use-kling-4-5",
+   "kling-4-and-seedance-prompt-guide",
+   "consistent-character-ai-video",
+   "use-happywan"
+  ]
+ },
+ {
+  "slug": "use-kling-4-5",
+  "h1": "How to use Kling 4.5: 45-second multi-shot AI video",
+  "short_title": "Kling 4.5",
+  "one_liner": "Write a numbered shooting script or attach a first frame and get up to 45 seconds of 1080p video with sound in one generation, with drafts at $0.05 a second on varg.",
+  "answer": "**Short answer:** install [`kling-4-5`](../../kling-4-5/README.md) and ask your agent for the scene. Number the shots, give each one a time range and one action, and write \"hard cut\". Kling 4.5 Preview (Kuaishou, out 2026-12-14) is first on Artificial Analysis for text to video and for image to video, runs 3 to 45 seconds with sound, and costs $0.05 a second at 480p and about $0.20 at 1080p on varg. Draft at 480p, then run the same text at 1080p; that run is a new take. On varg it takes a first frame, or a first and a last, and no reference images.",
+  "queries": [
+   "kling 4.5",
+   "kling 4.5 preview",
+   "kling 4.5 prompts",
+   "kling 4.5 prompt guide",
+   "kling 4.5 api",
+   "kling 4.5 pricing",
+   "kling 4.5 anime",
+   "kling 4.5 vs seedance 2.6",
+   "how to use kling 4.5",
+   "45 second ai video generator"
+  ],
+  "demand": [
+   {
+    "signal": "Artificial Analysis (2026-12-30)",
+    "detail": "first for text to video (Elo 1270) and first for image to video (1246), both with sound",
+    "value": "#1 / #1"
+   },
+   {
+    "signal": "Most-saved posts on X since launch",
+    "detail": "anime and hand-drawn action prompts; a post with 12 anime effects collected 1,057 saves by 2026-12-30",
+    "value": "1,057 saves"
+   }
+  ],
+  "skills": [
+   {
+    "name": "kling-4-5",
+    "role": "the model guide: the shooting-script template, 480p drafts, first and last frames, the one-sheet trick for several references, prices, failure fixes"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for Kling 4.5 and every other video, image, voice and music model"
+   },
+   {
+    "name": "video-script",
+    "role": "a script and a beat sheet whose lines become the numbered shots"
+   },
+   {
+    "name": "kling-4-prompting",
+    "role": "the guide for Kling 4, which does take reference elements and edits clips"
+   }
+  ],
+  "start_with": "kling-4-5",
+  "needs_key": true,
+  "example_prompts": [
+   "Make a 20-second hand-drawn anime chase with Kling 4.5: five shots, hard cuts at 4, 8, 12 and 16 seconds, no music.",
+   "Animate ./painting.png with Kling 4.5: wind in the grass, a slow push-in, rain sounds.",
+   "Draft this 45-second script at 480p, show me the cuts, then price the 1080p run.",
+   "Move from ./start.png to ./end.png in 8 seconds with Kling 4.5."
+  ],
+  "faq": [
+   {
+    "q": "How long can a Kling 4.5 clip be?",
+    "a": "3 to 45 seconds in one generation. For 45 seconds plan 13 to 22 shots and add \"Long connected shots with few cuts\", or it cuts about every 0.7 seconds in a fight."
+   },
+   {
+    "q": "Can I use reference images with Kling 4.5?",
+    "a": "Not on varg today. One image is the first frame, two are the first and last frame. For several references put them on one sheet, make panel 1 the opening picture, and trim the first quarter to half second."
+   },
+   {
+    "q": "How much does Kling 4.5 cost?",
+    "a": "On varg a 5-second clip is about $0.25 at 480p and $0.99 at 1080p; 45 seconds at 1080p is $8.87 (estimates of 2026-12-30, the $0.99 was charged). A 720p request runs and is billed at 1080p."
+   },
+   {
+    "q": "Does the 1080p run keep my 480p draft?",
+    "a": "No. It is a new take of the same text: there is no seed and no draft-to-final on varg. Write clothes, props, counts and timings into the prompt."
+   },
+   {
+    "q": "Is the sound made in the same generation?",
+    "a": "Yes, every clip has stereo sound and it cannot be switched off. List the 3 to 6 sounds you want and end with \"No music\". Strip the track with ffmpeg if you need silence."
+   },
+   {
+    "q": "Is Kling 4.5 better than Seedance 2.6?",
+    "a": "It leads both Artificial Analysis boards and costs less, and drafts are cheap. Choose Seedance 2.6 when the clip must match several reference files or run in 4K."
+   }
+  ],
+  "alternatives": [
+   "Seedance 2.6",
+   "Muse Video 2",
+   "PixVerse V7"
+  ],
+  "related": [
+   "use-seedance-2-6",
+   "kling-4-and-seedance-prompt-guide",
+   "ai-storyboard-to-video",
+   "use-happywan"
+  ]
+ },
+ {
+  "slug": "use-muse-video-2",
+  "h1": "How to use Muse Video 2: AI video with people who talk",
+  "short_title": "Muse Video 2",
+  "one_liner": "Make selfie clips, interviews and small scenes with natural speech from text alone, 4 to 30 seconds at 720p, for $0.08 a second on varg.",
+  "answer": "**Short answer:** install [`muse-video-2`](../../muse-video-2/README.md) and ask your agent for the scene. Name the kind of footage first, put each line in quotes next to the speaker, and keep one beat silent. Muse Video 2 (Meta, out 2026-12-16) is second on Artificial Analysis for text to video with sound and costs $0.08 a second on varg: 10 seconds is $0.80, against $1.97 on Kling 4.5 and $2.57 on Seedance 2.6. It stops at 720p and 30 seconds. For the same face in every clip attach a character sheet; words alone give a new person each time. Muse Image 2 makes stills for $0.01.",
+  "queries": [
+   "muse video 2",
+   "muse video 2 prompts",
+   "muse video 2 prompt guide",
+   "muse video 2 api",
+   "meta muse video 2",
+   "meta ai video generator",
+   "muse image 2",
+   "muse video 2 pricing",
+   "how to use muse video 2",
+   "ai video with talking people"
+  ],
+  "demand": [
+   {
+    "signal": "Artificial Analysis (2026-12-30)",
+    "detail": "second for text to video with sound (Elo 1262, 8 points behind first) and fourth for image to video (1185)",
+    "value": "#2 / #4"
+   },
+   {
+    "signal": "Most-saved prompt post on X since launch",
+    "detail": "a post with its full Muse Video 2 prompt had 6,278 saves on 2026-12-30; most of the widely saved ones are people talking to a camera",
+    "value": "6,278 saves"
+   }
+  ],
+  "skills": [
+   {
+    "name": "muse-video-2",
+    "role": "the model guide: the dialogue template, ten rules for people who look filmed, references and voices, Muse Image 2 stills, prices, failure fixes"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for Muse Video 2 and every other video, image, voice and music model"
+   },
+   {
+    "name": "varg-character-design",
+    "role": "a character sheet so the same person appears in every clip"
+   },
+   {
+    "name": "video-script",
+    "role": "lines and silent beats before you pay for a take"
+   }
+  ],
+  "start_with": "muse-video-2",
+  "needs_key": true,
+  "example_prompts": [
+   "Make a 10-second vertical selfie clip with Muse Video 2: a baker shows her first loaf, one line, two silent seconds at the end.",
+   "Make a 12-second local news interview about a lost parrot with Muse Video 2, interviewer off camera.",
+   "Put Maya from ./maya.png and the dog from ./dog.png into the market from ./market.png with Muse Video 2.",
+   "Make six $0.01 first frames with Muse Image 2 and let me pick one to animate."
+  ],
+  "faq": [
+   {
+    "q": "How much does Muse Video 2 cost?",
+    "a": "$0.08 a second on varg with sound included: we were charged $0.32 for 4 seconds, $0.40 for 5 and $0.64 for 8. Muse Image 2 is $0.01 an image."
+   },
+   {
+    "q": "How do I keep the same face in several clips?",
+    "a": "Attach the same character sheet (front, side, back, face close-up) to every clip and name it, \"Maya from @Image1\". The same words without a picture give another person. Meta says the match is not always exact."
+   },
+   {
+    "q": "How do I get the voices right?",
+    "a": "Quote each line next to the speaker's name with the tone, add \"each quoted line is said once, in order\", and leave a silent beat. For one voice across clips attach a clean 10 to 12 second sample you have permission to use."
+   },
+   {
+    "q": "Can Muse Video 2 make 1080p?",
+    "a": "No, always 720p at 24 fps. Use Kling 4.5 for 1080p or Seedance 2.6 for 4K."
+   },
+   {
+    "q": "Can I use celebrities or film characters?",
+    "a": "No. Meta's check refuses famous names, film characters and brands, and it runs after the render. Use invented people, and label AI people in ads."
+   },
+   {
+    "q": "Can Muse Video 2 edit or extend a clip?",
+    "a": "Not on varg today. Use Seedance 2.6 or FLUX 3.1 Video for edits."
+   }
+  ],
+  "alternatives": [
+   "Kling 4.5",
+   "Seedance 2.6",
+   "HeyGen"
+  ],
+  "related": [
+   "make-ai-ugc-ads",
+   "consistent-character-ai-video",
+   "make-an-ai-talking-avatar-video"
+  ]
+ },
+ {
+  "slug": "use-pixverse-v7",
+  "h1": "How to use PixVerse V7: one-minute AI video in one take",
+  "short_title": "PixVerse V7",
+  "one_liner": "Write a shot list with start times and get up to 60 seconds of video in one generation, with sound if you ask for it, from $0.036 a second on varg.",
+  "answer": "**Short answer:** install [`pixverse-v7`](../../pixverse-v7/README.md) and ask your agent for the clip. Start every shot with its time in brackets, `[6.0s]`, and send `\"audio\": true`, because sound is off by default. PixVerse V7 (out 2026-12-14) makes 3 to 60 seconds in one generation, the longest on varg; a full minute is about $2.13 at 480p and $4.27 at 720p. Put anything that must land exactly in the first 28 seconds: in a one-minute test the later cuts drifted by 0.6 to 2 seconds. It takes up to 30 reference images and no last frame.",
+  "queries": [
+   "pixverse v7",
+   "pixverse v7 prompts",
+   "pixverse v7 prompt guide",
+   "pixverse v7 api",
+   "pixverse v7 pricing",
+   "60 second ai video generator",
+   "one minute ai video",
+   "long ai video generator",
+   "how to use pixverse v7",
+   "pixverse v7 vs kling 4.5"
+  ],
+  "demand": [
+   {
+    "signal": "Artificial Analysis (2026-12-30)",
+    "detail": "fourth for text to video (Elo 1207) and third for image to video (1186), both with sound",
+    "value": "#4 / #3"
+   },
+   {
+    "signal": "Questions people ask about it",
+    "detail": "whether it makes 60 seconds, how exact the timestamps are, and whether it makes sound",
+    "value": "3 of 7"
+   }
+  ],
+  "skills": [
+   {
+    "name": "pixverse-v7",
+    "role": "the model guide: the timed shot list, the 28-second rule, references, sound, prices from 480p to 2K, failure fixes"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for PixVerse V7 and every other video, image, voice and music model"
+   },
+   {
+    "name": "video-script",
+    "role": "a beat sheet with seconds to paste into the shot list"
+   },
+   {
+    "name": "product-photo-to-video",
+    "role": "ready ad formats for one product photo"
+   }
+  ],
+  "start_with": "pixverse-v7",
+  "needs_key": true,
+  "example_prompts": [
+   "Make a 20-second flower shop opening with PixVerse V7: four shots at 0, 5, 10 and 15 seconds, one spoken line, no music.",
+   "Make a one-minute how-to for a pour-over coffee with PixVerse V7 at 480p, then price it at 1080p.",
+   "Put the bottle from ./bottle.png into three timed shots for a vertical ad.",
+   "Make one continuous 15-second shot, no cuts, through a greenhouse with PixVerse V7."
+  ],
+  "faq": [
+   {
+    "q": "Can PixVerse V7 make a 60-second video?",
+    "a": "Yes, in one generation. Plan 8 to 10 shots of 4 to 7 seconds, one or two people and one place. It cuts by default; for a single take write \"one continuous shot, no cuts\"."
+   },
+   {
+    "q": "How exact are the timestamps?",
+    "a": "In a one-minute test the first five cuts were within 0.05 seconds and the last four were off by 0.6 to 2 seconds. Put exact beats before second 28 or make them a separate clip."
+   },
+   {
+    "q": "Does PixVerse V7 generate sound?",
+    "a": "Yes, when you send \"audio\": true. It is off by default and costs nothing extra."
+   },
+   {
+    "q": "How much does PixVerse V7 cost?",
+    "a": "On varg 5 seconds is $0.18 at 480p, $0.36 at 720p, about $0.71 at 1080p and about $1.33 at 2K (prices of 2026-12-30). Our 8-second 720p clip was charged $0.57."
+   },
+   {
+    "q": "PixVerse V7 or Kling 4.5?",
+    "a": "PixVerse for long, cheap, timed how-tos and product shots. Kling 4.5 for fights, stunts and an ending on an exact picture: PixVerse has no last frame and its hits have little weight."
+   },
+   {
+    "q": "How many reference images can I attach?",
+    "a": "Up to 30 images and 5 audio clips. Write \"image 1\", \"image 2\" in the order you attach them; PixVerse's own @name tags do nothing here."
+   }
+  ],
+  "alternatives": [
+   "Kling 4.5",
+   "HappyWan",
+   "Seedance 2.6"
+  ],
+  "related": [
+   "use-happywan",
+   "product-photo-to-video",
+   "image-to-video-ai"
+  ]
+ },
+ {
+  "slug": "use-flux-3-1-video",
+  "h1": "How to use FLUX 3.1 Video: references, swaps and prices",
+  "short_title": "FLUX 3.1 Video",
+  "one_liner": "Build one short shot from a person, a product and a place, or swap one thing in a clip you have, with Black Forest Labs' FLUX 3.1 Video, from $0.10 a second on varg.",
+  "answer": "**Short answer:** install [`flux-3-1-video`](../../flux-3-1-video/README.md) and ask your agent for the shot. Say what each reference is, what to keep and what to ignore, then describe one shot of 5 to 8 seconds. FLUX 3.1 Video (Black Forest Labs, out 2026-12-09) makes 5 to 20 seconds with sound and costs $0.12 a second at 720p on varg, $0.10 on Fast; our 8-second Fast clip came back in 26 seconds. Start with three references: in a public test five and eight made the shot worse. The seconds of a source video are not billed. For looks from text alone other models rank far higher.",
+  "queries": [
+   "flux 3.1 video",
+   "flux 3.1 video prompts",
+   "flux 3.1 video api",
+   "flux 3.1 video fast vs quality",
+   "flux 3.1 video references",
+   "flux 3.1 video pricing",
+   "reference to video ai",
+   "swap a person in a video with ai",
+   "how to use flux 3.1 video",
+   "black forest labs video"
+  ],
+  "demand": [
+   {
+    "signal": "Design Arena at launch",
+    "detail": "first on the board for video from several images",
+    "value": "#1"
+   },
+   {
+    "signal": "Artificial Analysis (2026-12-30)",
+    "detail": "25th for text to video and 27th for image to video, so the guide sends text-only jobs elsewhere",
+    "value": "#25 / #27"
+   }
+  ],
+  "skills": [
+   {
+    "name": "flux-3-1-video",
+    "role": "the model guide: role lines for references, swaps that keep the camera and timing, Fast or Quality, the music problem, prices, failure fixes"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for FLUX 3.1 Video and every other video, image, voice and music model"
+   },
+   {
+    "name": "flux-3-1-image",
+    "role": "make or fix the reference pictures first"
+   },
+   {
+    "name": "varg-character-design",
+    "role": "a character sheet to attach as image 1"
+   }
+  ],
+  "start_with": "flux-3-1-video",
+  "needs_key": true,
+  "example_prompts": [
+   "Make a 6-second shot with FLUX 3.1 Video from ./potter.jpg, ./vase.jpg and ./workshop.jpg, slow push-in, no cuts.",
+   "Swap the background of ./clip.mp4 for the beach in ./beach.jpg and keep everything else.",
+   "Run the wording on FLUX 3.1 Video Fast, then make the keeper on Quality.",
+   "Use only the movement of ./dance.mp4 for the character in ./fox.png."
+  ],
+  "faq": [
+   {
+    "q": "How many references can I combine?",
+    "a": "Eight files in total, images, videos and audio together. Start with three (who, what, where); in OpenArt's test five and eight images brought an unasked camera swing and a changed bottle lid."
+   },
+   {
+    "q": "Can FLUX 3.1 Video edit an existing clip?",
+    "a": "Yes, up to 20 seconds. Lock first, then name the one change: \"Keep video 1's camera, framing, lighting, and timing unchanged. Replace the man with a grey alien.\""
+   },
+   {
+    "q": "Can it use a last frame?",
+    "a": "No. One image is the first frame, and a first frame cannot be combined with references. For an exact last frame use Kling 4.5."
+   },
+   {
+    "q": "What is the difference between Quality and Fast?",
+    "a": "Fast costs 2 cents a second less and blurs lettering, clasps, skin and hair when references are involved. Test the wording on Fast and run Quality for labels and faces."
+   },
+   {
+    "q": "Is FLUX 3.1 Video real 4K?",
+    "a": "No. 1080p, 1440p and 4K are the 720p video plus an upscaler: sharper, with no new detail. Stay at 720p until the take is right."
+   },
+   {
+    "q": "How do I stop the music?",
+    "a": "\"No music\" alone often fails: in one test five of seven clips had music anyway. Name the sounds you want, attach your own audio, or replace the track in the edit."
+   }
+  ],
+  "alternatives": [
+   "Seedance 2.6",
+   "HappyWan",
+   "Kling 4"
+  ],
+  "related": [
+   "use-flux-3-1-image",
+   "product-photo-to-video",
+   "image-to-video-ai"
+  ]
+ },
+ {
+  "slug": "use-nano-banana-3",
+  "h1": "How to use Nano Banana 3: edits, exact text, clean PNGs",
+  "short_title": "Nano Banana 3",
+  "one_liner": "Change one thing in a photo and keep the rest, print words exactly as written, and cut out objects with real transparency with Google's Nano Banana 3, from $0.05 an image on varg.",
+  "answer": "**Short answer:** install [`nano-banana-3`](../../nano-banana-3/README.md) and ask your agent for the edit. Name the one change, list what stays, and end with \"Change nothing else.\" Nano Banana 3 (Google, out 2026-12-08) costs $0.05 at 1K, $0.07 at 2K and $0.41 at 8K on varg and takes about 15 seconds. In our tests a sofa recolor touched 1.8% of the picture, all of it on the sofa, and every quoted word came out as written in four images. For transparency set `background: \"transparent\"` in the call. Branch every variant from the same master: long edit chains drift.",
+  "queries": [
+   "nano banana 3",
+   "nano banana 3 prompts",
+   "nano banana 3 prompt guide",
+   "nano banana 3 api",
+   "nano banana 3 transparent background",
+   "nano banana 3 vs gpt image 2.6",
+   "nano banana 3 pricing",
+   "nano banana 3 8k",
+   "how to use nano banana 3",
+   "edit photo without changing the rest ai"
+  ],
+  "demand": [
+   {
+    "signal": "Artificial Analysis (2026-12-30)",
+    "detail": "fifth for text to image (Elo 1214) and seventh for editing (1189)",
+    "value": "#5 / #7"
+   },
+   {
+    "signal": "Questions people ask about it",
+    "detail": "how it compares with Nano Banana Pro, 2.1 and GPT Image 2.6, and whether it makes SVG",
+    "value": "2 of 7"
+   }
+  ],
+  "skills": [
+   {
+    "name": "nano-banana-3",
+    "role": "the model guide: edit and text templates, transparent PNGs, masks, sizes up to 8K, prices, failure fixes, our images with measurements"
+   },
+   {
+    "name": "varg-ai",
+    "role": "one key for Nano Banana 3 and every other image, video, voice and music model"
+   },
+   {
+    "name": "varg-character-design",
+    "role": "the character sheet to feed it as a reference"
+   },
+   {
+    "name": "product-photo-to-video",
+    "role": "turn the finished product shot into a short video"
+   }
+  ],
+  "start_with": "nano-banana-3",
+  "needs_key": true,
+  "example_prompts": [
+   "Change only the wall color in ./kitchen.jpg to sage green with Nano Banana 3 and keep everything else exactly the same.",
+   "Cut the sneaker out of ./shoe.jpg as a transparent PNG and show it on black and on white.",
+   "Make a poster that reads \"PRECISE.\" and \"every color, every letter\", no other text, 2K.",
+   "Make five scenes from the master photo ./mug.png, each one an edit of the master."
+  ],
+  "faq": [
+   {
+    "q": "How much does Nano Banana 3 cost?",
+    "a": "On varg $0.05 at 1K, $0.07 at 2K, about $0.15 at 4K and $0.41 at 8K. The size goes in provider_options.fal.resolution; a top-level resolution is ignored and you get 1K."
+   },
+   {
+    "q": "How do I get a transparent background?",
+    "a": "Set background to \"transparent\" and output_format to \"png\" in provider_options.fal. Do not write \"checkerboard\" or \"white background\" in the prompt: the model paints it. Glass comes out solid; use GPT Image 2.6 for that."
+   },
+   {
+    "q": "Does it change the rest of the photo?",
+    "a": "In our sofa edit 1.8% of the pixels changed, all on the sofa. A keep list is not a lock, so use mask_url when the rest must match to the last pixel."
+   },
+   {
+    "q": "Does the face change after several edits?",
+    "a": "Yes, over a long chain. Make each variant from the approved master in one or two edits. In one test Seedream 5.5 passed 29 of 31 rounds of edits and Nano Banana 3 passed 7."
+   },
+   {
+    "q": "Nano Banana 3 or GPT Image 2.6?",
+    "a": "Nano Banana 3 for one precise change, cutouts and speed. GPT Image 2.6 for a long brief where left and right matter and for see-through glass; its top tier leads the text-to-image board."
+   },
+   {
+    "q": "Does Nano Banana 3 make SVG files?",
+    "a": "Layered SVG is a task of Google's own Gemini API and is not offered for this model on varg. Here it returns PNG, JPEG or WebP."
+   }
+  ],
+  "alternatives": [
+   "GPT Image 2.6",
+   "FLUX 3.1 Image",
+   "Seedream 5.5"
+  ],
+  "related": [
+   "use-flux-3-1-image",
+   "gpt-image-2-6",
+   "product-photo-to-video"
   ]
  }
 ]

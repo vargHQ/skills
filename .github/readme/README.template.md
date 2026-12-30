@@ -4,7 +4,7 @@
 
 **{{N}} open-source agent skills that turn one request, like "make a UGC ad for my serum", into a finished MP4.**<br>
 UGC ads, product videos, music videos, consistent characters, talking avatars, captions, motion graphics and FFmpeg edits.<br>
-Seedance 2.5, Kling 4, Veo 3.1, GPT Image 2.6 and ElevenLabs v4 on one key, or free and local with HyperFrames, Remotion and FFmpeg.
+Seedance 2.6, Kling 4.5, Muse Video 2, Nano Banana 3, GPT Image 2.6 and ElevenLabs v4 on one key, or free and local with HyperFrames, Remotion and FFmpeg.
 
 [![skills.sh installs][b-skillssh]][skillssh] [![GitHub stars][b-stars]][stars] [![{{N}} skills][b-count]](#all-{{N}}-skills) [![Agent Skills standard][b-std]][std] [![Claude Code plugin][b-cc]](#install) [![MIT license][b-mit]](LICENSE)
 
@@ -98,7 +98,7 @@ Not for the skills that plan, write, edit or render locally (listed under [How i
 Models are billed at provider price with no markup, 1 credit = $0.01. Figures measured in the skills: a still is a few cents (Nano Banana 2.1 about $0.05, GPT Image 2.6 about $0.03–0.07); a 5-second Seedance 2.5 clip is about $0.64 at 480p to $3.42 at 1080p; a 15-second Kling 4 take at 720p is about $2.36. Each skill page lists its own typical cost, and the agent calls `estimate_cost` before anything expensive. A new varg account gets 200 free credits ($2.00, about forty stills or a short clip) once it adds a card the bank confirms (saving it charges nothing), one grant per card, so the first results cost nothing.
 
 ### Which models does it use?
-Video: Seedance 2.5, Kling 4, Veo 3.1, Wan 3. Images: GPT Image 2.6, Nano Banana 2.1, Flux. Voice: ElevenLabs v4. Music: Lyria, Mureka, ElevenLabs Music. Plus lip sync, try-on, upscaling, transcription and FFmpeg. The full list: [varg.ai/models](https://varg.ai/models/llms.txt).
+Video: Seedance 2.6, Kling 4.5, Muse Video 2, PixVerse V7, HappyWan, Wan 3, Veo 3.1. Images: Nano Banana 3, GPT Image 2.6, FLUX 3.1. Voice: ElevenLabs v4. Music: Lyria, Mureka, ElevenLabs Music. Plus lip sync, try-on, upscaling, transcription and FFmpeg. The full list: [varg.ai/models](https://varg.ai/models/llms.txt).
 
 ### Does it work with HyperFrames and Remotion?
 Yes. The motion skills give presets for both, and the editing skills give FFmpeg, HyperFrames and Remotion recipes. They render locally for free.
