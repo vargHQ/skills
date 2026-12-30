@@ -85,12 +85,11 @@ Use with `varg.videoModel("id")`. Credits are for **5 seconds at 720p without na
 | `minimax_h3_max_extend` / `minimax_h3_max_turbo_extend` | Continue a clip by up to 15s. |
 | `minimax_h3_max_insert` | Insert a new 5-13s scene into existing footage. |
 | `minimax_h3_max_recast` | Swap the people in a video for people from up to 4 photos. |
-| `minimax_h3_max_relight` / `id_v2v_relight` | Relight a video. |
+| `minimax_h3_max_relight` | Relight a video (needs a picture of a ball in the new light). |
 | `minimax_h3_max_camera_controls` | Keyframed camera moves around a single image. |
-| `id_v2v` | Restyle a video from an edited first frame, keeping identity and motion. |
 | `kling_v3_pro_motion_control` | Motion transfer from a reference video. |
 | `grok_imagine_edit` | Text-prompted video edit (xAI). |
-| `topaz_video` / `seedvr_video` / `sima_video_upscaler` | Video upscale. |
+| `topaz_video` / `seedvr_video` / `bytedance_upscaler` | Video upscale. |
 
 ### Lipsync / Talking Head Models
 

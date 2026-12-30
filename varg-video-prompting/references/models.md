@@ -108,7 +108,7 @@ Fast (about 30 s), 3-10 s, 16:9 and 9:16, native audio, first/last frame, multi-
 
 ### Video edits and finishing
 
-`id_v2v` (restyle from an edited first frame, keeping motion), `minimax_h3_max_recast` (swap people from up to four
+`minimax_h3_max_recast` (swap people from up to four
 photos, one clean full-body photo per person, never a sheet), `minimax_h3_max_extend` / `_insert`, `kling_v4` and
 `omni_flash_1_1` edit modes. Upscale only the final export: `seedvr_video` keeps pores; `topaz_video` can smooth
 faces. Observed: Seedance 480p clips upscaled to 1080x1920 were acceptable for a rough cut, not for faces in close-up.
