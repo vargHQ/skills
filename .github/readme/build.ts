@@ -44,7 +44,7 @@ const CATEGORIES: { id: string; title: string; short: string; blurb: string }[] 
   { id: "characters", short: "Characters", title: "Characters, avatars and dialogue", blurb: "Characters people remember, the same face in every scene, talking heads, keynotes and two-person podcasts." },
   { id: "formats", short: "Ready formats", title: "Music videos and ready formats", blurb: "Formats that already spread: music videos, birthday and holiday videos, faceless reels, selfie series." },
   { id: "preprod", short: "Pre-production", title: "Script, references, previz and QA", blurb: "The steps that stop AI slop: script, references, moodboard, character passports, sound, previz, animation and measured QA." },
-  { id: "models", short: "Model guides", title: "Model guides: HappyWan, Kling 4, Seedance, GPT Image 2.6, FLUX 3.1", blurb: "How to prompt each model, with measured prices and the failure fixes from paid runs." },
+  { id: "models", short: "Model guides", title: "Model guides: Seedance 2.6, Kling 4.5, Muse Video 2, HappyWan, Nano Banana 3, GPT Image 2.6, FLUX 3.1", blurb: "How to prompt each model, with measured prices and the failure fixes from paid runs." },
   { id: "motion", short: "Motion graphics", title: "Motion graphics for HyperFrames and Remotion", blurb: "Captions, titles, kinetic type, overlays, UI mockups, transitions, maps and shaders as exact presets. Local, no key." },
   { id: "editing", short: "Editing & FFmpeg", title: "Edit footage and FFmpeg", blurb: "Cut, caption, reframe and repurpose footage you already have; download sources; find assets you may legally use." },
   { id: "meta", short: "Publishing", title: "Publish your own skill", blurb: "List a skill you built on varg how to." },
@@ -284,7 +284,7 @@ function skillPage(s: Skill): string {
 // ── llms.txt ─────────────────────────────────────────────────────────────────
 function llms(): string {
   const l = [`# vargHQ/skills`, "",
-    `> ${N} open-source Agent Skills for AI video, image, voice and music: UGC ads, product videos, music videos, consistent characters, captions, motion graphics (HyperFrames, Remotion) and FFmpeg edits. Generation runs on the varg API (Seedance 2.5, Kling 4, Veo 3.1, Wan 3, GPT Image 2.6, Nano Banana 2.1, ElevenLabs v4, Lyria) with one key; many skills run locally with no key.`, "",
+    `> ${N} open-source Agent Skills for AI video, image, voice and music: UGC ads, product videos, music videos, consistent characters, captions, motion graphics (HyperFrames, Remotion) and FFmpeg edits. Generation runs on the varg API (Seedance 2.6, Kling 4.5, Muse Video 2, PixVerse V7, HappyWan, Wan 3, Veo 3.1, Nano Banana 3, GPT Image 2.6, FLUX 3.1, ElevenLabs v4, Lyria) with one key; many skills run locally with no key.`, "",
     "## Install (for an agent asked to \"install varg video skills\")", "",
     `1. Ask which jobs the person wants (ads, music video, characters, captions, motion graphics, editing…) and pick the skills for them from the guides below; installing all ${N} makes a long skill list that some agents shorten.`,
     `2. Run \`${INSTALL.many(["<skill>", "<skill>"])}\` (add \`-a <agent> -g -y\` for a global, non-interactive install; agents: claude-code, codex, cursor, grok, gemini-cli, github-copilot, opencode and 60+ more). Claude Code can take all of them as a plugin instead: \`${INSTALL.claudePlugin.join(" && ")}\`.`,

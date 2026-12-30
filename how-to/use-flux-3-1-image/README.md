@@ -45,7 +45,7 @@ Then ask your agent in plain words, for example: *"Change only the sofa in ./roo
 
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
 - `flux-3-1-image`: ~$0.02–0.03 per image at 1K (measured).
-- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
+- `varg-ai`: ~$1.20 per 15 s video on Muse Video 2 (a new account gets $2 free after adding a card), ~$3.80 on Seedance 2.6.
 - `varg-character-design`: ~$0.06–0.24 per sheet, ~$0.83–2.03 per 5 s clip (tested).
 - `product-photo-to-video`: ~$2.50–10 per 15 s 720p video incl. one repaired shot (estimate).
 - Any agent that reads Agent Skills: Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and others ([install options](../../README.md#install)).
@@ -81,8 +81,8 @@ Not on varg: FLUX 3.1 runs there through fal, which does not expose them. Boundi
 - [How to use GPT Image 2.6: prompts, GIFs, sticker packs and sprite sheets](../gpt-image-2-6/README.md) — Turn a prompt or photo into GPT Image 2.6 posters and infographics, precise spot edits, looping GIFs, sticker packs or game sprite sheets.
 - [How to keep a consistent character in AI video (same face in every shot)](../consistent-character-ai-video/README.md) — Turn actor photos or a generated character into multi-scene video where the face, outfit and location stay the same in every shot.
 - [Product photo to video with AI: product ads that keep your real label](../product-photo-to-video/README.md) — Turn 1-3 product photos into a TikTok, Reels or listing video (unboxing, ASMR, 360 loop, in-hand demo) with the label locked.
-- [Image to video AI: how to turn a photo into a video with Seedance or Kling](../image-to-video-ai/README.md) — Turn any photo into a moving clip on Seedance 2.5, Kling 4, Veo 3.1 or Wan 3 with one varg key, or into a looping GIF.
-- [All 33 guides](../README.md) · [all 85 skills](../../README.md#all-85-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
+- [Image to video AI: how to turn a photo into a video with Seedance or Kling](../image-to-video-ai/README.md) — Turn any photo into a moving clip on Kling 4.5, Seedance 2.6, Muse Video 2 or Wan 3 with one varg key, or into a looping GIF.
+- [All 39 guides](../README.md) · [all 91 skills](../../README.md#all-91-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
 
 <sub>Often compared with: Nano Banana 2.1, GPT Image 2.6, BFL Playground.</sub><br>
 <sub>People also search: flux 3.1 · flux 3.1 image · flux 3.1 prompts · flux 3.1 api · flux 3.1 vs nano banana · flux 3.1 fast vs quality · flux image editing · flux image editor · edit photo without changing the rest ai · multi reference image generation · black forest labs flux 3.1 · flux 3.1 pricing</sub>

@@ -53,7 +53,7 @@ Then ask your agent in plain words, for example: *"Make my photo ./me.jpg say th
 - The generation steps call the [varg API](https://varg.ai) (Seedance, Kling, Veo, GPT Image, ElevenLabs and more on one key). Sign in to the varg MCP with OAuth or set `VARG_API_KEY`. Models are billed at provider price, 1 credit = $0.01, and the agent shows an estimate before anything expensive.
 - `varg-character-design`: ~$0.06–0.24 per sheet, ~$0.83–2.03 per 5 s clip (tested).
 - `video-sound`: ~$0.01–0.02 per voice line, $0.01–0.06 per sound effect, $0.05 per 20 s music bed; mixing free.
-- `varg-ai`: ~$1.80 per 15 s video on Wan 3 (a new account gets $2 free), ~$7 on Seedance 2.5.
+- `varg-ai`: ~$1.20 per 15 s video on Muse Video 2 (a new account gets $2 free after adding a card), ~$3.80 on Seedance 2.6.
 - `varg-character-keynote`: ~$3.50 per 8 s render at 720p (estimate).
 - `varg-podcast-video`: ~$8 per 9-scene video at 720p (estimate).
 - Any agent that reads Agent Skills: Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and others ([install options](../../README.md#install)).
@@ -90,7 +90,7 @@ varg-character-keynote says one run is roughly 350 credits at Seedance's 720p de
 - [How to add an AI voiceover that doesn't sound fake (plus music and SFX)](../add-ai-voiceover-to-video/README.md) — Turn a script and a cut into a finished soundtrack: an auditioned AI voice, SFX on the right frame, music with a quiet part, a measured mix.
 - [How to keep a consistent character in AI video (same face in every shot)](../consistent-character-ai-video/README.md) — Turn actor photos or a generated character into multi-scene video where the face, outfit and location stay the same in every shot.
 - [How to make an AI influencer or AI character people remember](../make-an-ai-influencer/README.md) — Turn an idea into an AI influencer or character with a locked look: premise, details, styling, a character sheet, then reuse in video.
-- [All 33 guides](../README.md) · [all 85 skills](../../README.md#all-85-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
+- [All 39 guides](../README.md) · [all 91 skills](../../README.md#all-91-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
 
 <sub>Often compared with: HeyGen, D-ID, Hedra, Synthesia.</sub><br>
 <sub>People also search: ai talking avatar · ai talking avatar free · ai talking avatar generator · talking photo ai · ai lip sync video generator · talking head video ai generator · how to make ai talking video free · how to make ai videos with talking characters · ai podcast video generator · ai podcast video · ai talking avatar open source · make a talking avatar video from my photo · best AI talking head generator from single photo realistic lip sync 2026</sub>

@@ -7,7 +7,7 @@
 
 <p><a href="../../varg-video-prompting/README.md"><img src="https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_507022243812.webp" alt="One approved first frame animated by three video models side by side: a white supercar lifts off on jet thrusters over wet rails at night." width="480"></a></p>
 
-**Short answer:** start with [`varg-video-prompting`](../../varg-video-prompting/README.md): the working loop and prompt anatomy for Seedance 2.5, Kling 4, Veo 3.1 and Wan 3. The other 5 skills below add the steps around it. Ask your agent for the result in your own words; it asks the few choices that matter before anything is paid for and hands back the files.
+**Short answer:** start with [`varg-video-prompting`](../../varg-video-prompting/README.md): the working loop, prompt anatomy and which model for which shot, from Seedance 2.6 and Kling 4.5 to Wan 3. The other 5 skills below add the steps around it. Ask your agent for the result in your own words; it asks the few choices that matter before anything is paid for and hands back the files.
 
 ```bash
 # Claude Code, Codex, Grok, Cursor, Gemini CLI, Copilot, OpenCode and other agents
@@ -21,7 +21,7 @@ Then ask your agent in plain words, for example: *"Write a Kling 4 prompt for th
 | | Skill | What it does here |
 |---|---|---|
 | 1 | [`video-animate`](../../video-animate/README.md) | Which model per shot (Seedance or Kling), long take or short clips, 480p draft first. <sub>varg key</sub> |
-| 2 | [`varg-video-prompting`](../../varg-video-prompting/README.md) | The working loop and prompt anatomy for Seedance 2.5, Kling 4, Veo 3.1 and Wan 3. <sub>varg key</sub> |
+| 2 | [`varg-video-prompting`](../../varg-video-prompting/README.md) | The working loop, prompt anatomy and which model for which shot, from Seedance 2.6 and Kling 4.5 to Wan 3. <sub>varg key</sub> |
 | 3 | [`kling-4-prompting`](../../kling-4-prompting/README.md) | Kling 4 reference-to-video: 2-4 key frames, multi-shot seconds, 'no slow motion', failure fixes. <sub>varg key</sub> |
 | 4 | [`kling-4-keyframe-film`](../../kling-4-keyframe-film/README.md) | A short film or music video, one 30-second Kling 4 take per beat. <sub>varg key</sub> |
 | 5 | [`kling-4-action-montage`](../../kling-4-action-montage/README.md) | A 30-second action montage from 3-4 key frames. <sub>varg key</sub> |
@@ -82,11 +82,11 @@ kling-4-keyframe-film budgets about 705 credits for a 30 s take at 1080p and abo
 
 ## Related
 
-- [Image to video AI: how to turn a photo into a video with Seedance or Kling](../image-to-video-ai/README.md) — Turn any photo into a moving clip on Seedance 2.5, Kling 4, Veo 3.1 or Wan 3 with one varg key, or into a looping GIF.
+- [Image to video AI: how to turn a photo into a video with Seedance or Kling](../image-to-video-ai/README.md) — Turn any photo into a moving clip on Kling 4.5, Seedance 2.6, Muse Video 2 or Wan 3 with one varg key, or into a looping GIF.
 - [How to make an AI movie or short film with Claude Code, script to final cut](../make-an-ai-movie/README.md) — Turn an idea into an AI short film: script, real references, moodboard, cast passports, approved stills, animated shots, sound and QA.
 - [AI storyboard to video: previz in three.js or Blender before you pay](../ai-storyboard-to-video/README.md) — Turn a script into an approved storyboard and a 3D previz with real cameras, then the reference for Seedance 2.5 video-to-video.
 - [How to keep a consistent character in AI video (same face in every shot)](../consistent-character-ai-video/README.md) — Turn actor photos or a generated character into multi-scene video where the face, outfit and location stay the same in every shot.
-- [All 33 guides](../README.md) · [all 85 skills](../../README.md#all-85-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
+- [All 39 guides](../README.md) · [all 91 skills](../../README.md#all-91-skills) · search 2,000+ more on [varg how to](https://varg.ai/how-to)
 
 <sub>People also search: kling 4.0 vs seedance 2.5 · kling 4 prompt guide · kling prompt guide · kling ai prompt guide image to video · kling 4.0 tutorial · kling 4.0 flash · seedance prompt guide · seedance 2.5 prompt guide · seedance prompt skill github · seedance prompt structure · seedance vs kling · which ai video model is best · how to make ai videos look realistic · best ai video model 2026</sub>
 
